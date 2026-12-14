@@ -79,20 +79,20 @@ export function ClientesPageClient({ clientesIniciais }: { clientesIniciais: Cli
     <>
       <div className="flex w-full flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col items-start gap-1">
-          <p className="text-titulo leading-titulo font-medium text-navy">Clientes</p>
+          <p className="text-titulo leading-titulo font-medium text-heading">Clientes</p>
           <p className="text-legenda leading-legenda text-sidebar-muted-2">
             Gerencie sua carteira de clientes
           </p>
         </div>
         <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:w-auto lg:gap-4">
-          <div className="flex h-10 w-full items-center gap-2 rounded-md border border-neutro-border bg-white px-3 sm:w-64 lg:w-80">
+          <div className="flex h-10 w-full items-center gap-2 rounded-md border border-neutro-border bg-surface px-3 sm:w-64 lg:w-80">
             <Search className="size-4 shrink-0 text-sidebar-muted-2" />
             <input
               type="text"
               value={busca}
               onChange={(e) => handleBuscaChange(e.target.value)}
               placeholder="Buscar por nome ou segmento..."
-              className="flex-1 text-corpo text-navy placeholder:text-sidebar-muted-2 focus:outline-none"
+              className="flex-1 text-corpo text-heading placeholder:text-sidebar-muted-2 focus:outline-none"
             />
           </div>
           <ButtonPrimary
@@ -109,7 +109,7 @@ export function ClientesPageClient({ clientesIniciais }: { clientesIniciais: Cli
       </div>
 
       <div
-        className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-white"
+        className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-surface"
         data-node-id="105:1228"
         data-name="table-card"
       >

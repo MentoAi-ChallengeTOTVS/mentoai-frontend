@@ -28,7 +28,7 @@ export default function AlertasPage() {
     listarAlertas().then(setAlertas).catch((e) => setErro(e instanceof Error ? e.message : "Não foi possível carregar os alertas."));
   }, []);
 
-  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn">{erro}</p>;
+  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn-ink">{erro}</p>;
   if (!alertas) return <p role="status" className="text-corpo text-neutro-muted">Carregando alertas...</p>;
   return <AlertasPageClient alertasIniciais={alertas} />;
 }

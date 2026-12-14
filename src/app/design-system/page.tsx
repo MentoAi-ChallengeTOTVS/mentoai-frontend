@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Plus } from "lucide-react";
+import { useCallback, useState } from "react";
+import { Menu, Plus } from "lucide-react";
 import { Sidebar } from "@/components/design-system/Sidebar";
+import { ThemeToggle } from "@/components/design-system/ThemeToggle";
 import {
   BadgeStatus,
   BadgeSinalComercial,
@@ -160,12 +161,18 @@ export default function DesignSystemPreview() {
   const [nota, setNota] = useState(3);
   const [comentario, setComentario] = useState("");
   const [modalAberto, setModalAberto] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar activeHref="/dashboard" perfil="DIRETOR_COMERCIAL" userName="Fernanda Costa" />
-      <div className="flex-1 space-y-10 p-10">
-        <h1 className="text-titulo font-medium">Design System — preview</h1>
+      <Sidebar activeHref="/dashboard" perfil="DIRETOR_COMERCIAL" userName="Fernanda Costa" mobileOpen={mobileMenuOpen} onMobileClose={closeMobileMenu} onOpenAvaliacao={() => setModalAberto(true)} />
+      <div className="min-w-0 flex-1 space-y-10 overflow-x-auto p-4 sm:p-10">
+        <div className="flex items-center justify-between gap-4">
+          <button type="button" aria-label="Abrir menu" aria-expanded={mobileMenuOpen} aria-controls="menu-principal" onClick={() => setMobileMenuOpen(true)} className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-neutro-border bg-surface text-heading lg:hidden"><Menu className="size-5" aria-hidden /></button>
+          <h1 className="min-w-0 flex-1 text-titulo font-medium">Design System — preview</h1>
+          <ThemeToggle />
+        </div>
 
         <section className="space-y-3">
           <h2 className="text-subtitulo font-medium">Badge/Status</h2>

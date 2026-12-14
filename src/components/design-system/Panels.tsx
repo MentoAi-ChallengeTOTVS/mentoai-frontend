@@ -33,7 +33,7 @@ import type { Cliente, PerfilUsuario, Reuniao, StatusProcessamento, Usuario } fr
 function PanelHeader({ titulo, onClose, disabled = false }: { titulo: string; onClose?: () => void; disabled?: boolean }) {
   return (
     <div className="flex w-full items-center justify-between">
-      <p className="text-subtitulo font-medium text-navy">{titulo}</p>
+      <p className="text-subtitulo font-medium text-heading">{titulo}</p>
       <button
         type="button"
         onClick={onClose}
@@ -54,7 +54,7 @@ function CampoTexto({
 }: { label: string; className?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="flex w-full flex-col items-start gap-2">
-      <span className="text-[12px] leading-4 text-navy">{label}</span>
+      <span className="text-[12px] leading-4 text-heading">{label}</span>
       <input
         {...props}
         className={clsx(
@@ -78,12 +78,12 @@ function CampoSelect({
 } & SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <label className="flex w-full flex-col items-start gap-2">
-      <span className="text-[12px] leading-4 text-navy">{label}</span>
+      <span className="text-[12px] leading-4 text-heading">{label}</span>
       <div className="relative w-full">
         <select
           {...props}
           className={clsx(
-            "h-10 w-full appearance-none rounded-md border border-neutro-border bg-white px-3 text-corpo text-navy focus:outline-none focus:ring-2 focus:ring-menta-clara",
+            "h-10 w-full appearance-none rounded-md border border-neutro-border bg-surface px-3 text-corpo text-heading focus:outline-none focus:ring-2 focus:ring-menta-clara",
             className
           )}
         >
@@ -151,11 +151,11 @@ function SeletorPorte({
             className={clsx(
               "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md border px-2",
               selecionado
-                ? "border-menta bg-menta-suave text-menta"
-                : "border-neutro-border bg-white text-sidebar-muted-2"
+                ? "border-menta bg-menta-suave text-menta-ink"
+                : "border-neutro-border bg-surface text-sidebar-muted-2"
             )}
           >
-            <span className={clsx("size-2 rounded-full", selecionado ? "bg-menta" : "bg-sidebar-muted-2")} />
+            <span className={clsx("size-2 rounded-full", selecionado ? "bg-menta-strong" : "bg-sidebar-muted-2")} />
             <span className="whitespace-nowrap text-caption leading-caption">{opt}</span>
           </button>
         );
@@ -207,7 +207,7 @@ export function PanelCadastroCliente({
   return (
     <div
       className={clsx(
-        "flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-white p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]",
+        "flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-surface p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]",
         className
       )}
       data-node-id="15:233"
@@ -228,11 +228,11 @@ export function PanelCadastroCliente({
           options={segmentoOpcoes.map((s) => ({ value: s, label: s }))}
         />
         <div className="flex w-full flex-col items-start gap-2">
-          <span className="text-[12px] leading-4 text-navy">Porte da Empresa</span>
+          <span className="text-[12px] leading-4 text-heading">Porte da Empresa</span>
           <SeletorPorte value={porte} onChange={setPorte} opcoes={porteOpcoes} />
         </div>
       </fieldset>
-      {erro && <p role="alert" className="text-caption text-sinal-risco-churn">{erro}</p>}
+      {erro && <p role="alert" className="text-caption text-sinal-risco-churn-ink">{erro}</p>}
       <div className="flex w-full items-start gap-3 pt-3">
         <BotaoCancelar onClick={onCancel} disabled={loading} />
         <ButtonPrimary
@@ -263,17 +263,17 @@ const STATUS_ENVIO_CONFIG: Record<
   },
   PROCESSANDO: {
     label: "Processando",
-    className: "border-menta bg-menta-suave text-menta",
+    className: "border-menta bg-menta-suave text-menta-ink",
     icon: <Clock className="size-3" />,
   },
   PROCESSADA: {
     label: "Processada",
-    className: "border-sinal-oportunidade bg-sinal-oportunidade/10 text-sinal-oportunidade",
+    className: "border-sinal-oportunidade bg-sinal-oportunidade/10 text-sinal-oportunidade-ink",
     icon: <Check className="size-3" />,
   },
   ERRO: {
     label: "Erro",
-    className: "border-sinal-risco-churn bg-sinal-risco-churn/10 text-sinal-risco-churn",
+    className: "border-sinal-risco-churn bg-sinal-risco-churn/10 text-sinal-risco-churn-ink",
     icon: <AlertTriangle className="size-3" />,
   },
 };
@@ -307,14 +307,14 @@ export function PanelStatusEnvio({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-5 rounded-lg border border-neutro-border bg-white p-6 shadow-[0px_4px_6px_rgba(0,0,0,0.03)]",
+        "flex w-full flex-col items-start gap-5 rounded-lg border border-neutro-border bg-surface p-6 shadow-[0px_4px_6px_rgba(0,0,0,0.03)]",
         className
       )}
       data-node-id="19:133"
       data-name="Panel/Status-Envio"
     >
       <div className="flex w-full items-center justify-between">
-        <p className="text-subtitulo font-medium text-navy">Status de Envio</p>
+        <p className="text-subtitulo font-medium text-heading">Status de Envio</p>
         <div className={clsx("flex items-center gap-1.5 rounded border px-2 py-1", cfg.className)}>
           {cfg.icon}
           <span className="whitespace-nowrap text-caption leading-caption">{cfg.label}</span>
@@ -322,11 +322,11 @@ export function PanelStatusEnvio({
       </div>
 
       <div className="flex w-full items-center gap-3 rounded-md bg-neutro-background p-3">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded border border-neutro-border bg-white">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded border border-neutro-border bg-surface">
           <FileText className="size-4 text-neutro-dark" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-          <p className="w-full truncate text-corpo text-navy">{nomeArquivo}</p>
+          <p className="w-full truncate text-corpo text-heading">{nomeArquivo}</p>
           <p className="text-caption leading-caption text-neutro-muted">{tamanhoArquivo}</p>
         </div>
       </div>
@@ -335,11 +335,11 @@ export function PanelStatusEnvio({
         <div className="flex w-full flex-col items-start gap-2">
           <div className="flex w-full items-center justify-between text-caption leading-caption">
             <span className="text-neutro-muted">{progressoLabel}</span>
-            <span className="text-menta">{progresso}%</span>
+            <span className="text-menta-ink">{progresso}%</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-menta-suave">
             <div
-              className="h-full rounded-full bg-menta"
+              className="h-full rounded-full bg-menta-strong"
               style={{ width: `${Math.min(100, Math.max(0, progresso))}%` }}
             />
           </div>
@@ -382,7 +382,7 @@ export function PanelBoasVindasLogin({
       <div className="flex w-full items-center gap-4">
         <Image src="/logo-mentoai.png" alt="" width={48} height={48} className="size-12 shrink-0" priority />
         <p className="whitespace-nowrap text-[32px] leading-[40px] font-semibold text-white">
-          Mento<span className="text-menta">AI</span>
+          Mento<span className="text-menta-clara">AI</span>
         </p>
       </div>
       <p className="w-full text-[22px] leading-[32px] text-white">{tagline}</p>
@@ -427,10 +427,10 @@ function ToggleAtivo({ checked, onChange }: { checked: boolean; onChange: (v: bo
       onClick={() => onChange(!checked)}
       className={clsx(
         "flex h-[22px] w-10 shrink-0 items-center rounded-full p-0.5 transition-colors",
-        checked ? "justify-end bg-menta" : "justify-start bg-neutro-border"
+        checked ? "bg-menta-strong" : "bg-neutro-border"
       )}
     >
-      <span className="size-[18px] rounded-full bg-white shadow" />
+      <span className={clsx("size-[18px] rounded-full bg-white shadow transition-transform", checked ? "translate-x-[18px]" : "translate-x-0")} />
     </button>
   );
 }
@@ -442,7 +442,7 @@ function StatusDotLabel({ ativo }: { ativo: boolean }) {
       <span
         className={clsx(
           "text-[12px] font-medium leading-4",
-          ativo ? "text-sinal-oportunidade" : "text-sinal-risco-churn"
+          ativo ? "text-sinal-oportunidade-ink" : "text-sinal-risco-churn-ink"
         )}
       >
         {ativo ? "Ativo" : "Inativo"}
@@ -484,10 +484,10 @@ export function PanelEditarUsuario({
   }
 
   return (
-    <div className={clsx("flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-white p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]", className)}
+    <div className={clsx("flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-surface p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]", className)}
       role="dialog" aria-modal="true" aria-label={criando ? "Novo usuário" : "Editar usuário"} data-node-id="91:1167" data-name="Panel/Editar-Usuario">
       <PanelHeader titulo={criando ? "Novo usuário" : "Editar usuário"} onClose={onClose} disabled={salvando} />
-      {aviso && <p role="status" className="text-caption text-menta">{aviso}</p>}
+      {aviso && <p role="status" className="text-caption text-menta-ink">{aviso}</p>}
       <form onSubmit={enviar} className="flex w-full flex-col gap-4">
         <fieldset disabled={salvando} className="flex min-w-0 flex-col gap-4">
           <CampoTexto label="Nome" required value={nome} onChange={(e) => setNome(e.target.value)} />
@@ -499,14 +499,14 @@ export function PanelEditarUsuario({
           <CampoTexto label="Senha" type="password" autoComplete="new-password" required value={senha} onChange={(e) => setSenha(e.target.value)} />
           <p className="text-caption text-neutro-muted">Informe a senha que será definida para este usuário.</p>
         </fieldset>
-        {(erro || erroValidacao) && <p role="alert" className="text-caption text-sinal-risco-churn">{erro || erroValidacao}</p>}
+        {(erro || erroValidacao) && <p role="alert" className="text-caption text-sinal-risco-churn-ink">{erro || erroValidacao}</p>}
         <div className="flex w-full gap-3 pt-3">
           <BotaoCancelar onClick={onCancel} disabled={salvando} />
           <ButtonPrimary type="submit" disabled={salvando || !onSubmit} className="flex-1 justify-center">{salvando ? "Salvando..." : criando ? "Criar usuário" : "Salvar dados"}</ButtonPrimary>
         </div>
       </form>
       {!criando && <fieldset disabled={salvando} className="flex w-full flex-col gap-3 border-t border-neutro-border pt-4">
-        <legend className="text-legenda text-navy">Status do usuário</legend>
+        <legend className="text-legenda text-heading">Status do usuário</legend>
         <div className="flex items-center gap-3"><ToggleAtivo checked={ativo} onChange={setAtivo} /><StatusDotLabel ativo={ativo} /></div>
         <p className="text-caption text-neutro-muted">A alteração de status não exige senha.</p>
         <ButtonPrimary disabled={salvando || ativo === usuario.ativo || !onSalvarStatus} onClick={() => { setErroValidacao(null); void onSalvarStatus?.(ativo); }} className="justify-center">Salvar status</ButtonPrimary>
@@ -593,7 +593,7 @@ export function PanelBuscaGlobal({
       {/* `min-h-0 overflow-y-auto`: com muitos resultados o painel para de
           crescer e a lista rola por dentro, em vez de vazar da viewport
           (quem usa o painel define a altura máxima). */}
-      <div className="flex w-full min-h-0 flex-1 flex-col items-start gap-4 overflow-y-auto bg-white p-4">
+      <div className="flex w-full min-h-0 flex-1 flex-col items-start gap-4 overflow-y-auto bg-surface p-4">
         <div className="flex w-full flex-col items-start gap-2">
           <div className="flex w-full items-center justify-between pb-1">
             <p className="text-[12px] font-semibold uppercase text-neutro-muted">
@@ -603,7 +603,7 @@ export function PanelBuscaGlobal({
               <button
                 type="button"
                 onClick={onVerTodosClientes}
-                className="text-[11px] font-medium text-menta"
+                className="text-[11px] font-medium text-menta-ink"
               >
                 Ver todos
               </button>
@@ -640,7 +640,7 @@ export function PanelBuscaGlobal({
               <button
                 type="button"
                 onClick={onVerTodasReunioes}
-                className="text-[11px] font-medium text-menta"
+                className="text-[11px] font-medium text-menta-ink"
               >
                 Ver todas
               </button>

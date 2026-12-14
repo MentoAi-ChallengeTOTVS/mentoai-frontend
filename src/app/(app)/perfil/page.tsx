@@ -41,20 +41,20 @@ export default function PerfilPage() {
   return (
     <>
       <div className="flex w-full flex-col items-start gap-1">
-        <p className="text-titulo leading-titulo font-medium text-navy">Meu Perfil</p>
+        <p className="text-titulo leading-titulo font-medium text-heading">Meu Perfil</p>
         <p className="text-legenda leading-legenda text-sidebar-muted-2">
           Suas informações de acesso à plataforma
         </p>
       </div>
 
-      <div className="flex w-full max-w-[520px] flex-col items-start gap-6 rounded-lg border border-neutro-border bg-white p-8">
+      <div className="flex w-full max-w-[520px] flex-col items-start gap-6 rounded-lg border border-neutro-border bg-surface p-8">
         <div className="flex w-full items-center gap-4">
           <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-menta-clara text-xl font-medium text-navy">
             {iniciais}
           </div>
           <div className="flex flex-col items-start gap-1.5">
-            <p className="text-subtitulo leading-subtitulo font-medium text-navy">{usuario.nome}</p>
-            <span className="w-fit rounded bg-menta-suave px-2 py-0.5 text-caption leading-caption text-menta">
+            <p className="text-subtitulo leading-subtitulo font-medium text-heading">{usuario.nome}</p>
+            <span className="w-fit rounded bg-menta-suave px-2 py-0.5 text-caption leading-caption text-menta-ink">
               {PERFIL_LABEL[usuario.role]}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function PerfilPage() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center gap-2 text-corpo text-sinal-risco-churn"
+          className="flex items-center gap-2 text-corpo text-sinal-risco-churn-ink"
         >
           <LogOut className="size-4" />
           Sair da conta

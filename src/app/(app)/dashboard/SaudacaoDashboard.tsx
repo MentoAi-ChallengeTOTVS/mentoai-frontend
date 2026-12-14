@@ -38,7 +38,7 @@ export function SaudacaoDashboard() {
 
   return (
     <div className="flex flex-col items-start gap-0.5 sm:items-end">
-      <p className="text-subtitulo leading-subtitulo font-medium text-navy">
+      <p className="text-subtitulo leading-subtitulo font-medium text-heading">
         {agora ? `${saudacaoPara(agora.getHours())}, ${primeiroNome}` : `Olá, ${primeiroNome}`}
       </p>
       {/* `first-letter:uppercase` porque o pt-BR devolve o mês em minúscula ("agosto 2026"). */}

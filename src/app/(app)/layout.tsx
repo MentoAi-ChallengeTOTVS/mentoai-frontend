@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
 import { Menu } from "lucide-react";
+import { AppBreadcrumbs } from "@/components/design-system/AppBreadcrumbs";
+import { ThemeToggle } from "@/components/design-system/ThemeToggle";
 import { Sidebar } from "@/components/design-system/Sidebar";
 import { BuscaGlobalOverlay } from "@/components/design-system/BuscaGlobalOverlay";
 import { AvaliacaoOverlay } from "@/components/design-system/AvaliacaoOverlay";
@@ -41,10 +42,25 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
   const [avaliacaoAberta, setAvaliacaoAberta] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setMenuAberto(false), []);
 
   useEffect(() => {
     if (!carregando && !usuario) router.replace("/login");
   }, [carregando, usuario, router]);
+
+  useEffect(() => {
+    if (!usuario || carregando) return;
+    const onSearchShortcut = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k" || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (event.repeat || avaliacaoAberta) return;
+      setMenuAberto(false);
+      setBuscaAberta(true);
+    };
+    window.addEventListener("keydown", onSearchShortcut);
+    return () => window.removeEventListener("keydown", onSearchShortcut);
+  }, [usuario, carregando, avaliacaoAberta]);
 
   // Evita mostrar a tela protegida por um instante antes do redirect.
   if (carregando || !usuario) return null;
@@ -72,22 +88,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           setAvaliacaoAberta(true);
         }}
         mobileOpen={menuAberto}
-        onMobileClose={() => setMenuAberto(false)}
+        onMobileClose={closeMenu}
       />
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col items-stretch lg:min-h-0">
-        <header className="flex items-center gap-3 border-b border-neutro-border bg-white px-4 py-3 lg:hidden">
+        <a href="#conteudo-principal" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-surface focus:p-4 focus:text-heading">Pular para o conteúdo</a>
+        <header className="flex shrink-0 items-center gap-3 border-b border-neutro-border bg-surface px-4 py-3 sm:px-6 lg:px-8">
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMenuAberto(true)}
             aria-label="Abrir menu"
-            className="flex size-9 shrink-0 items-center justify-center rounded-md text-neutro-dark hover:bg-neutro-background"
+            aria-expanded={menuAberto}
+            aria-controls="menu-principal"
+            className="flex size-11 shrink-0 items-center justify-center rounded-md text-neutro-dark hover:bg-neutro-background lg:hidden"
           >
             <Menu className="size-5" />
           </button>
-          <Image src="/logo-mentoai.png" alt="" width={24} height={24} className="size-6 shrink-0" />
-          <p className="text-corpo font-medium text-navy">MentoAI</p>
+          <AppBreadcrumbs pathname={pathname} />
+          <ThemeToggle />
         </header>
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col items-start gap-6 p-4 sm:p-6 lg:max-h-screen lg:overflow-y-auto lg:p-8">{children}</main>
+        <main key={pathname} id="conteudo-principal" tabIndex={-1} className="page-enter flex min-h-0 min-w-0 flex-1 flex-col items-start gap-6 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">{children}</main>
       </div>
       {buscaAberta && <BuscaGlobalOverlay onClose={() => setBuscaAberta(false)} />}
       {avaliacaoAberta && <AvaliacaoOverlay onClose={() => setAvaliacaoAberta(false)} />}

@@ -36,7 +36,7 @@ export function StarRating({
           <Star
             className={clsx(
               "size-full",
-              n <= exibido ? "fill-menta text-menta" : "fill-transparent text-neutro-border"
+              n <= exibido ? "fill-menta text-menta-ink" : "fill-transparent text-neutro-border"
             )}
             strokeWidth={1.5}
           />
@@ -94,7 +94,7 @@ export function ModalAvaliarServico({
       data-name="Modal/Avaliar-Servico"
     >
       <div
-        className="relative flex w-full max-w-[480px] flex-col items-start gap-6 rounded-xl bg-white p-8 shadow-[0px_8px_12px_rgba(0,0,0,0.1)]"
+        className="relative flex w-full max-w-[480px] flex-col items-start gap-6 rounded-xl bg-surface p-8 shadow-[0px_8px_12px_rgba(0,0,0,0.1)]"
         role="dialog"
         aria-modal="true"
         aria-label="Avalie sua experiência com o MentoAI"
@@ -159,7 +159,7 @@ export function ModalAvaliarServico({
 
             <div className="flex w-full flex-col items-center gap-4">
               {erro && (
-                <p role="alert" className="w-full text-caption leading-caption text-sinal-risco-churn">{erro}</p>
+                <p role="alert" className="w-full text-caption leading-caption text-sinal-risco-churn-ink">{erro}</p>
               )}
           {/* Sem nota escolhida não há o que enviar — o comentário sozinho não
               é uma avaliação. Enquanto isso o botão fica desabilitado. */}

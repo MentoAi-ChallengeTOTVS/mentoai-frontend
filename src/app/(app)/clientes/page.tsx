@@ -35,7 +35,7 @@ export default function ClientesPage() {
     listarClientes().then(setClientes).catch((e) => setErro(e instanceof Error ? e.message : "Não foi possível carregar os clientes."));
   }, []);
 
-  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn">{erro}</p>;
+  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn-ink">{erro}</p>;
   if (!clientes) return <p role="status" className="text-corpo text-neutro-muted">Carregando clientes...</p>;
   return <ClientesPageClient clientesIniciais={clientes} />;
 }

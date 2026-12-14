@@ -29,8 +29,8 @@ function formatData(iso: string) {
 
 const PORTE_ESTILO: Record<string, string> = {
   Pequeno: "bg-neutro-border text-neutro-dark",
-  Médio: "bg-neutro-muted text-white",
-  Grande: "bg-neutro-dark text-white",
+  Médio: "bg-neutro-muted text-neutro-background",
+  Grande: "bg-heading text-surface",
 };
 
 export function BadgePorte({ porte, className }: { porte: string; className?: string }) {
@@ -38,7 +38,7 @@ export function BadgePorte({ porte, className }: { porte: string; className?: st
     <span
       className={clsx(
         "inline-flex items-center justify-center whitespace-nowrap rounded px-2 py-1 text-caption leading-caption",
-        PORTE_ESTILO[porte] ?? "bg-neutro-muted text-white",
+        PORTE_ESTILO[porte] ?? "bg-neutro-muted text-neutro-background",
         className
       )}
     >
@@ -62,7 +62,7 @@ export function RowCliente({
   onEditar?: (cliente: Cliente) => void;
   className?: string;
 }) {
-  const bg = striped ? "bg-[#f8fafc]" : "bg-white";
+  const bg = striped ? "bg-surface-muted" : "bg-surface";
 
   return (
     <div
@@ -72,14 +72,14 @@ export function RowCliente({
     >
       {/* Linha de tabela — telas lg+, layout original do Figma. */}
       <div className="hidden w-full items-center gap-4 px-6 py-4 lg:flex">
-        <p className="flex-1 truncate text-corpo text-navy">{cliente.nome}</p>
+        <p className="flex-1 truncate text-corpo text-heading">{cliente.nome}</p>
         <p className="w-50 shrink-0 truncate text-corpo text-sidebar-muted-2">{cliente.segmento}</p>
         <div className="flex w-30 shrink-0 items-center">
           <BadgePorte porte={cliente.porte} />
         </div>
         <p className="w-40 shrink-0 text-corpo text-sidebar-muted-2">{formatData(cliente.criacao)}</p>
         <div className="flex w-40 shrink-0 items-center gap-3">
-          <Link href={`/clientes/${cliente.id}`} className="text-corpo text-menta">
+          <Link href={`/clientes/${cliente.id}`} className="text-corpo text-menta-ink">
             Ver detalhes
           </Link>
           <button
@@ -96,7 +96,7 @@ export function RowCliente({
       {/* Card empilhado — abaixo de lg, a tabela vira uma lista de cards (responsivo, 25/08/2026). */}
       <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 lg:hidden">
         <div className="flex w-full items-start justify-between gap-3">
-          <p className="min-w-0 flex-1 truncate text-corpo font-medium text-navy">{cliente.nome}</p>
+          <p className="min-w-0 flex-1 truncate text-corpo font-medium text-heading">{cliente.nome}</p>
           <BadgePorte porte={cliente.porte} className="shrink-0" />
         </div>
         <p className="text-caption leading-caption text-sidebar-muted-2">{cliente.segmento}</p>
@@ -105,7 +105,7 @@ export function RowCliente({
             Cadastrado em {formatData(cliente.criacao)}
           </p>
           <div className="flex shrink-0 items-center gap-3">
-            <Link href={`/clientes/${cliente.id}`} className="text-legenda font-medium text-menta">
+            <Link href={`/clientes/${cliente.id}`} className="text-legenda font-medium text-menta-ink">
               Ver detalhes
             </Link>
             <button
@@ -131,7 +131,7 @@ export function TabelaClientesCabecalho({ className }: { className?: string }) {
       className={clsx(
         // Responsivo (25/08/2026): cabeçalho da tabela só faz sentido no
         // layout de colunas fixas de lg+ — some quando RowCliente vira card.
-        "hidden w-full items-start gap-4 border-b border-neutro-border bg-[#f8fafc] px-6 py-3.5 text-legenda text-sidebar-muted-2 lg:flex",
+        "hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda text-sidebar-muted-2 lg:flex",
         className
       )}
       data-node-id="105:1229"
@@ -168,7 +168,7 @@ export function TabelaClientesRodape({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-stretch gap-3 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+        "flex w-full flex-col items-stretch gap-3 bg-surface px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
         className
       )}
       data-node-id="105:1281"

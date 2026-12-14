@@ -30,17 +30,17 @@ const STATUS_CONFIG: Record<
   },
   PROCESSANDO: {
     label: "Processando",
-    className: "bg-menta-suave text-menta",
+    className: "bg-menta-suave text-menta-ink",
     icon: <Clock className="size-[14px]" />,
   },
   PROCESSADA: {
     label: "Processada",
-    className: "bg-menta text-white",
+    className: "bg-menta-strong text-white",
     icon: <Check className="size-[14px]" />,
   },
   ERRO: {
     label: "Erro",
-    className: "bg-sinal-risco-churn text-white",
+    className: "bg-sinal-risco-churn/10 text-sinal-risco-churn-ink",
     icon: <AlertTriangle className="size-[14px]" />,
   },
 };
@@ -89,17 +89,17 @@ const SINAL_COLORIDO_CONFIG: Record<
 > = {
   CONCORRENCIA: {
     label: "Concorrência",
-    className: "bg-sinal-concorrencia text-white",
+    className: "bg-sinal-concorrencia/10 text-sinal-concorrencia-ink",
     icon: <CloudLightning className="size-3" />,
   },
   OPORTUNIDADE: {
     label: "Oportunidade",
-    className: "bg-sinal-oportunidade text-white",
+    className: "bg-sinal-oportunidade/10 text-sinal-oportunidade-ink",
     icon: <Sparkles className="size-3" />,
   },
   RISCO_CHURN: {
     label: "Risco / Churn",
-    className: "bg-sinal-risco-churn text-white",
+    className: "bg-sinal-risco-churn/10 text-sinal-risco-churn-ink",
     icon: <AlertTriangle className="size-3" />,
   },
 };
@@ -151,9 +151,9 @@ export function BadgeSinalComercial({
 // ---------- Badge/Prioridade (Alerta) — sem ícone, só cor (adendo item 4) ----------
 
 const PRIORIDADE_CONFIG: Record<PrioridadeAlerta, { label: string; className: string }> = {
-  BAIXA: { label: "Baixa", className: "bg-neutro-muted" },
-  MEDIA: { label: "Média", className: "bg-sinal-alerta" },
-  ALTA: { label: "Alta", className: "bg-sinal-risco-churn" },
+  BAIXA: { label: "Baixa", className: "bg-surface-muted text-neutro-muted" },
+  MEDIA: { label: "Média", className: "bg-sinal-alerta/10 text-sinal-alerta-ink" },
+  ALTA: { label: "Alta", className: "bg-sinal-risco-churn/10 text-sinal-risco-churn-ink" },
 };
 
 export function BadgePrioridade({
@@ -174,7 +174,7 @@ export function BadgePrioridade({
       data-node-id="97:781"
       data-name="Badge/Prioridade"
     >
-      <span className="text-[11px] leading-none whitespace-nowrap text-neutro-background">
+      <span className="text-[11px] leading-none whitespace-nowrap">
         {cfg.label}
       </span>
     </div>
@@ -204,7 +204,7 @@ export function BadgeSeveridade({
       )}
       data-name="Badge/Severidade"
     >
-      <span className="text-[11px] leading-none whitespace-nowrap text-neutro-background">
+      <span className="text-[11px] leading-none whitespace-nowrap">
         {cfg.label}
       </span>
     </div>
@@ -225,17 +225,17 @@ const INSIGHT_CONFIG: Record<
 > = {
   RISCO: {
     label: "Risco",
-    className: "bg-sinal-risco-churn text-white",
+    className: "bg-sinal-risco-churn/10 text-sinal-risco-churn-ink",
     icon: <AlertTriangle className="size-3" />,
   },
   OPORTUNIDADE: {
     label: "Oportunidade",
-    className: "bg-sinal-oportunidade text-white",
+    className: "bg-sinal-oportunidade/10 text-sinal-oportunidade-ink",
     icon: <Sparkles className="size-3" />,
   },
   TENDENCIA: {
     label: "Tendência",
-    className: "bg-sinal-alerta text-white",
+    className: "bg-sinal-alerta/10 text-sinal-alerta-ink",
     icon: <TrendingUp className="size-3" />,
   },
   ESTRATEGICO: {
@@ -274,14 +274,14 @@ export function BadgeGeradoPorIA({ className }: { className?: string }) {
   return (
     <div
       className={clsx(
-        "inline-flex items-center gap-1 rounded-full bg-gerado-ia px-2 py-1",
+        "inline-flex items-center gap-1 rounded-full bg-gerado-ia/10 px-2 py-1",
         className
       )}
       data-node-id="36:222"
       data-name="Badge/Gerado-por-IA"
     >
-      <Sparkle className="size-3 text-white" />
-      <span className="text-caption leading-caption whitespace-nowrap text-white">
+      <Sparkle className="size-3 text-gerado-ia-ink" />
+      <span className="text-caption leading-caption whitespace-nowrap text-gerado-ia-ink">
         Gerado por IA
       </span>
     </div>
@@ -302,8 +302,8 @@ export function BadgeStatusAcesso({
       className={clsx(
         "inline-flex h-6 items-center gap-1.5 rounded-xl border px-2 py-1",
         ativo
-          ? "border-sinal-oportunidade bg-sinal-oportunidade/[0.08] text-sinal-oportunidade"
-          : "border-sinal-risco-churn bg-sinal-risco-churn/[0.08] text-sinal-risco-churn",
+          ? "border-sinal-oportunidade bg-sinal-oportunidade/[0.08] text-sinal-oportunidade-ink"
+          : "border-sinal-risco-churn bg-sinal-risco-churn/[0.08] text-sinal-risco-churn-ink",
         className
       )}
       data-node-id={ativo ? "67:583" : "67:584"}

@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Link from "next/link";
-import { Calendar, Clock, ChevronRight, Hourglass, AlertTriangle } from "lucide-react";
+import { Calendar, Clock, Hourglass, AlertTriangle } from "lucide-react";
 import { BadgeStatus } from "@/components/design-system/Badges";
 import {
   CardResumoExecutivo,
@@ -56,7 +55,7 @@ export default function DetalheReuniaoPage() {
       .catch((e) => setErro(e instanceof Error ? e.message : "Não foi possível carregar a reunião."));
   }, [idValido, reuniaoId]);
 
-  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn">{erro}</p>;
+  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn-ink">{erro}</p>;
   if (!idValido || detalhe === null) return <p role="alert" className="text-corpo text-neutro-muted">Reunião não encontrada.</p>;
   if (detalhe === undefined) return <p role="status" className="text-corpo text-neutro-muted">Carregando reunião...</p>;
 
@@ -67,16 +66,7 @@ export default function DetalheReuniaoPage() {
     <>
       <div className="flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col items-start gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 text-legenda leading-legenda text-neutro-muted">
-            <Link href="/reunioes" className="hover:text-navy">
-              Reuniões
-            </Link>
-            <ChevronRight className="size-2.5" />
-            <span>{reuniao.cliente.nome}</span>
-            <ChevronRight className="size-2.5" />
-            <span className="text-navy">Reunião {formatData(reuniao.dataReuniao)}</span>
-          </div>
-          <p className="text-titulo leading-titulo font-medium text-navy">
+          <p className="text-titulo leading-titulo font-medium text-heading">
             Reunião — {reuniao.cliente.nome}
           </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -106,7 +96,7 @@ export default function DetalheReuniaoPage() {
         </>
       ) : status === "ERRO" && analise ? (
         <div className="flex w-full items-start gap-4 rounded-lg border border-sinal-risco-churn bg-sinal-risco-churn/[0.06] p-6">
-          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-sinal-risco-churn" />
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-sinal-risco-churn-ink" />
           <div className="flex flex-col items-start gap-1">
             <p className="text-subtitulo font-medium text-neutro-dark">
               Não foi possível concluir a análise
@@ -117,7 +107,7 @@ export default function DetalheReuniaoPage() {
           </div>
         </div>
       ) : (
-        <div className="flex w-full items-center gap-4 rounded-lg border border-neutro-border bg-white p-6">
+        <div className="flex w-full items-center gap-4 rounded-lg border border-neutro-border bg-surface p-6">
           <Hourglass className="size-5 shrink-0 text-neutro-muted" />
           <p className="text-corpo text-neutro-dark">
             {status === "PROCESSANDO"

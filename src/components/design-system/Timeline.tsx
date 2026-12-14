@@ -49,7 +49,7 @@ export function ItemTimelineReuniao({
   );
 
   const cardClassName = clsx(
-    "flex min-w-0 flex-1 flex-col items-start gap-3 rounded-lg border border-neutro-border bg-white p-[18px]",
+    "flex min-w-0 flex-1 flex-col items-start gap-3 rounded-lg border border-neutro-border bg-surface p-[18px]",
     !ultimo && "mb-4",
     href && "cursor-pointer transition-colors hover:border-menta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-menta",
   );
@@ -61,7 +61,7 @@ export function ItemTimelineReuniao({
       data-name="timeline-item"
     >
       <div className="flex w-4 shrink-0 flex-col items-center self-stretch">
-        <span className="size-2.5 shrink-0 rounded-full bg-menta" />
+        <span className="size-2.5 shrink-0 rounded-full bg-menta-strong" />
         {!ultimo && <div className="w-px flex-1 bg-neutro-border" />}
       </div>
       {href ? (

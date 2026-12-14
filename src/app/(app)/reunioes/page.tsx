@@ -37,7 +37,7 @@ export default function ReunioesPage() {
       .catch((e) => setErro(e instanceof Error ? e.message : "Não foi possível carregar as reuniões."));
   }, []);
 
-  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn">{erro}</p>;
+  if (erro) return <p role="alert" className="text-corpo text-sinal-risco-churn-ink">{erro}</p>;
   if (!dados) return <p role="status" className="text-corpo text-neutro-muted">Carregando reuniões...</p>;
   return <ReunioesPageClient itensIniciais={dados.itens} emProcessamento={dados.emProcessamento} />;
 }
