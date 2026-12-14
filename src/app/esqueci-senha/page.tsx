@@ -6,6 +6,7 @@ import { ArrowLeft, CircleCheckBig } from "lucide-react";
 import { ButtonPrimary } from "@/components/design-system/Button";
 import { PanelBoasVindasLogin } from "@/components/design-system/Panels";
 import { solicitarRedefinicaoSenha } from "@/services/auth.service";
+import { ThemeToggle } from "@/components/design-system/ThemeToggle";
 
 /**
  * Tela "Esqueci minha senha" — destino do link que o `Card/Login-Form` já
@@ -47,18 +48,19 @@ export default function EsqueciSenhaPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-stretch lg:flex-row">
-      <div className="flex flex-1 flex-col items-start justify-center gap-6 bg-navy p-6 sm:p-10 lg:gap-10 lg:p-20">
+    <div className="relative flex min-h-screen w-full flex-col items-stretch lg:flex-row">
+      <ThemeToggle className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />
+      <div className="auth-decoration flex flex-1 flex-col items-start justify-center gap-6 bg-navy p-6 pt-20 sm:p-10 sm:pt-20 lg:gap-10 lg:p-20">
         <PanelBoasVindasLogin />
       </div>
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 bg-neutro-background p-6 py-10 sm:p-10">
-        <div className="flex w-full max-w-[420px] flex-col items-start gap-8 rounded-xl bg-white p-10 shadow-[0px_8px_12px_rgba(15,42,69,0.08)]">
+      <div className="page-enter flex flex-1 flex-col items-center justify-center gap-4 bg-neutro-background p-6 py-10 sm:p-10">
+        <div className="flex w-full max-w-[420px] flex-col items-start gap-8 rounded-xl bg-surface p-6 shadow-[0px_8px_12px_rgba(15,42,69,0.08)] sm:p-10">
           {enviado ? (
             <>
               <div className="flex w-full flex-col items-start gap-4">
                 <span className="flex size-12 items-center justify-center rounded-full bg-menta-suave">
-                  <CircleCheckBig className="size-6 text-menta" />
+                  <CircleCheckBig className="size-6 text-menta-ink" />
                 </span>
                 <div className="flex w-full flex-col items-start gap-2">
                   <p className="text-[20px] leading-[28px] font-semibold text-neutro-dark">
@@ -84,7 +86,7 @@ export default function EsqueciSenhaPage() {
                 </ButtonPrimary>
                 <Link
                   href="/login"
-                  className="flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-menta"
+                  className="flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-menta-ink"
                 >
                   <ArrowLeft className="size-4" />
                   Voltar para o login
@@ -119,7 +121,7 @@ export default function EsqueciSenhaPage() {
 
                 <div className="flex w-full flex-col items-center gap-4">
                   {erro && (
-                    <p className="w-full text-caption leading-caption text-sinal-risco-churn">
+                    <p className="w-full text-caption leading-caption text-sinal-risco-churn-ink">
                       {erro}
                     </p>
                   )}
@@ -128,7 +130,7 @@ export default function EsqueciSenhaPage() {
                   </ButtonPrimary>
                   <Link
                     href="/login"
-                    className="flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-menta"
+                    className="flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-menta-ink"
                   >
                     <ArrowLeft className="size-4" />
                     Voltar para o login

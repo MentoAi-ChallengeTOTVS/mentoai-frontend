@@ -48,7 +48,7 @@ export function ItemConversa({
       data-node-id="127:1432"
       data-name="Item/Conversa"
     >
-      <p className="w-full truncate text-corpo font-semibold text-navy">{chat.titulo}</p>
+      <p className="w-full truncate text-corpo font-semibold text-heading">{chat.titulo}</p>
       <p className="w-full text-legenda text-neutro-muted">{formatDataHoraConversa(chat.criacao)}</p>
     </button>
   );
@@ -101,7 +101,7 @@ export function BubbleRespostaIa({
           {fonte} • {quando}
         </span>
       </div>
-      <div className="flex w-full flex-col items-start gap-4 rounded-tl-sm rounded-tr-xl rounded-bl-xl rounded-br-xl border border-neutro-border bg-white p-5 text-corpo text-neutro-dark">
+      <div className="flex w-full flex-col items-start gap-4 rounded-tl-sm rounded-tr-xl rounded-bl-xl rounded-br-xl border border-neutro-border bg-surface p-5 text-corpo text-neutro-dark">
         {resposta.split("\n\n").map((paragrafo, i) => (
           <p key={i} className="w-full whitespace-pre-line">
             {paragrafo}

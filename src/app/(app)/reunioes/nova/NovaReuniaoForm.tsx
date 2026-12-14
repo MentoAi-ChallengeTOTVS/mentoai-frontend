@@ -91,31 +91,31 @@ export function NovaReuniaoForm({ clientes }: { clientes: Cliente[] }) {
   return (
     <>
       <div className="flex w-full flex-col items-start gap-1">
-        <h1 className="text-titulo leading-titulo font-medium text-navy">Nova Reunião</h1>
+        <h1 className="text-titulo leading-titulo font-medium text-heading">Nova Reunião</h1>
         <p className="text-caption text-neutro-muted">Envie a transcrição de uma reunião para análise pela IA</p>
       </div>
       <div className="flex w-full flex-col items-start gap-6 lg:flex-row">
-        <form onSubmit={handleSubmit} className="flex w-full min-w-0 flex-1 flex-col gap-6 rounded-lg border border-neutro-border bg-white p-6">
+        <form onSubmit={handleSubmit} className="flex w-full min-w-0 flex-1 flex-col gap-6 rounded-lg border border-neutro-border bg-surface p-6">
           <CardUploadTranscricao key={versaoArquivo} onFilesSelected={selecionar} accept=".txt" multiple={false} disabled={bloqueado}
             acceptDescription="Um arquivo .txt em UTF-8, não vazio, até 1 MiB." className="w-full" />
           {arquivo && <p className="break-words text-caption text-neutro-muted">Arquivo selecionado: {arquivo.name} ({formatarTamanho(arquivo.size)})</p>}
           <fieldset disabled={bloqueado} className="flex min-w-0 flex-col gap-4">
             <div className="flex w-full flex-col gap-4 sm:flex-row">
-              <label className="flex min-w-0 flex-1 flex-col gap-2 text-legenda text-navy">Cliente
-                <select required value={clienteId} onChange={(e) => setClienteId(e.target.value)} className="h-10 w-full rounded-md border border-neutro-border bg-white px-3 text-corpo">
+              <label className="flex min-w-0 flex-1 flex-col gap-2 text-legenda text-heading">Cliente
+                <select required value={clienteId} onChange={(e) => setClienteId(e.target.value)} className="h-10 w-full rounded-md border border-neutro-border bg-surface px-3 text-corpo">
                   <option value="">Selecione o cliente...</option>
                   {clientes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
                 </select>
               </label>
-              <label className="flex min-w-0 flex-1 flex-col gap-2 text-legenda text-navy">Data e horário da reunião
+              <label className="flex min-w-0 flex-1 flex-col gap-2 text-legenda text-heading">Data e horário da reunião
                 <input required type="datetime-local" value={data} onChange={(e) => setData(e.target.value)} className="h-10 w-full rounded-md border border-neutro-border px-3 text-corpo" />
               </label>
             </div>
-            <label className="flex flex-col gap-2 text-legenda text-navy">Duração em minutos
+            <label className="flex flex-col gap-2 text-legenda text-heading">Duração em minutos
               <input required type="number" min={0} max={2147483647} step={1} value={duracao} onChange={(e) => setDuracao(e.target.value)} className="h-10 w-full rounded-md border border-neutro-border px-3 text-corpo sm:w-48" />
             </label>
           </fieldset>
-          {erro && <p role="alert" className="text-caption text-sinal-risco-churn">{erro}</p>}
+          {erro && <p role="alert" className="text-caption text-sinal-risco-churn-ink">{erro}</p>}
           {clientes.length === 0 && <p className="text-caption text-neutro-muted">Cadastre um cliente antes de enviar uma transcrição.</p>}
           <div className="flex justify-end">
             <ButtonPrimary type="submit" icon={<Sparkles className="size-4" />} disabled={bloqueado || clientes.length === 0}>{enviando ? "Enviando..." : "Enviar para análise"}</ButtonPrimary>
@@ -123,14 +123,14 @@ export function NovaReuniaoForm({ clientes }: { clientes: Cliente[] }) {
         </form>
         <div className="w-full lg:w-[380px] lg:shrink-0">
           {resultado && arquivo ? <PanelStatusEnvio status={resultado.status} nomeArquivo={arquivo.name} tamanhoArquivo={formatarTamanho(arquivo.size)} enviadoEm={enviadoEm} />
-            : <div className="rounded-lg border border-dashed border-neutro-border bg-white p-8 text-center text-corpo text-neutro-muted">O status aparece aqui após a confirmação do envio.</div>}
+            : <div className="rounded-lg border border-dashed border-neutro-border bg-surface p-8 text-center text-corpo text-neutro-muted">O status aparece aqui após a confirmação do envio.</div>}
         </div>
       </div>
-      {resultado && <div role="status" className="flex w-full flex-col gap-3 rounded-lg border border-sinal-oportunidade bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+      {resultado && <div role="status" className="flex w-full flex-col gap-3 rounded-lg border border-sinal-oportunidade bg-surface px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-corpo text-neutro-dark">Reunião #{resultado.reuniaoId} recebida. Análise #{resultado.analiseId} pendente.</p>
         <div className="flex flex-wrap gap-4">
-          <button type="button" onClick={novoEnvio} className="text-corpo font-medium text-menta">Enviar outra</button>
-          <Link href="/reunioes/fila" className="text-corpo font-medium text-navy">Acompanhar na fila</Link>
+          <button type="button" onClick={novoEnvio} className="text-corpo font-medium text-menta-ink">Enviar outra</button>
+          <Link href="/reunioes/fila" className="text-corpo font-medium text-heading">Acompanhar na fila</Link>
         </div>
       </div>}
     </>

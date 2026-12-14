@@ -17,7 +17,7 @@ export function ButtonPrimary({
     <button
       type="button"
       className={clsx(
-        "flex h-10 items-center gap-2 rounded-md bg-menta px-4 text-corpo text-white transition-opacity hover:opacity-90 disabled:opacity-50",
+        "action-button flex h-10 items-center gap-2 rounded-md bg-menta-strong px-4 text-corpo text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       data-node-id="15:230"

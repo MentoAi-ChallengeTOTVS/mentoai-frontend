@@ -86,27 +86,27 @@ export function CopilotoPageClient({
   return (
     <div className="-m-4 flex min-h-0 flex-1 flex-col gap-4 self-stretch bg-neutro-background sm:-m-6 lg:-m-8 lg:flex-row">
       {/* ---------- Coluna de conversas ---------- */}
-      <aside className="flex w-full shrink-0 flex-col gap-3 bg-white p-4 lg:w-70 lg:min-h-0 lg:p-5">
+      <aside className="flex w-full shrink-0 flex-col gap-3 bg-surface p-4 lg:w-70 lg:min-h-0 lg:p-5">
         <div className="flex w-full items-center justify-between">
-          <p className="text-subtitulo leading-subtitulo font-medium text-navy">Conversas</p>
+          <p className="text-subtitulo leading-subtitulo font-medium text-heading">Conversas</p>
           <button
             type="button"
             onClick={handleNovaConversa}
             aria-label="Nova conversa"
-            className="flex size-6 shrink-0 items-center justify-center text-menta transition-opacity hover:opacity-80"
+            className="flex size-6 shrink-0 items-center justify-center text-menta-ink transition-opacity hover:opacity-80"
           >
             <PlusCircle className="size-5" />
           </button>
         </div>
 
-        <div className="flex h-9 w-full items-center gap-2 rounded-md border border-neutro-border bg-white px-3">
+        <div className="flex h-9 w-full items-center gap-2 rounded-md border border-neutro-border bg-surface px-3">
           <Search className="size-4 shrink-0 text-sidebar-muted-2" />
           <input
             type="text"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar conversas..."
-            className="min-w-0 flex-1 text-corpo text-navy placeholder:text-sidebar-muted-2 focus:outline-none"
+            className="min-w-0 flex-1 text-corpo text-heading placeholder:text-sidebar-muted-2 focus:outline-none"
           />
         </div>
 
@@ -129,12 +129,12 @@ export function CopilotoPageClient({
       </aside>
 
       {/* ---------- Conversa ---------- */}
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col border-neutro-border bg-white lg:border-l">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col border-neutro-border bg-surface lg:border-l">
         {chatAtivo ? (
           <>
             <header className="flex w-full flex-col items-start gap-3 border-b border-neutro-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
               <div className="flex w-full min-w-0 flex-col items-start gap-1 sm:w-auto">
-                <p className="w-full truncate text-titulo leading-titulo font-medium text-navy">
+                <p className="w-full truncate text-titulo leading-titulo font-medium text-heading">
                   {chatAtivo.titulo}
                 </p>
                 <p className="text-legenda leading-legenda text-neutro-muted">
@@ -148,7 +148,7 @@ export function CopilotoPageClient({
                 // clique morto como era o "Buscar" da Sidebar.
                 disabled
                 title="Exportação ainda não disponível — depende do backend"
-                className="flex h-9 shrink-0 items-center gap-2 rounded-md border border-neutro-border bg-white px-3 text-legenda font-medium text-navy disabled:opacity-50"
+                className="flex h-9 shrink-0 items-center gap-2 rounded-md border border-neutro-border bg-surface px-3 text-legenda font-medium text-heading disabled:opacity-50"
               >
                 <Download className="size-4 text-neutro-muted" />
                 Exportar Histórico
@@ -196,7 +196,7 @@ export function CopilotoPageClient({
                   disabled={enviando}
                   placeholder="Pergunte algo sobre este cliente ou reunião..."
                   aria-label="Pergunta para o Copiloto"
-                  className="min-w-0 flex-1 bg-transparent text-corpo text-navy placeholder:text-neutro-muted focus:outline-none disabled:opacity-60"
+                  className="min-w-0 flex-1 bg-transparent text-corpo text-heading placeholder:text-neutro-muted focus:outline-none disabled:opacity-60"
                 />
                 {/* O frame só documenta o envio por Enter; o botão existe pra
                     quem estiver no celular, onde não há tecla Enter à mão. */}
@@ -205,7 +205,7 @@ export function CopilotoPageClient({
                   onClick={handleEnviar}
                   disabled={enviando || !texto.trim()}
                   aria-label="Enviar pergunta"
-                  className="flex size-8 shrink-0 items-center justify-center rounded-md text-menta transition-opacity hover:opacity-80 disabled:opacity-40 lg:hidden"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-md text-menta-ink transition-opacity hover:opacity-80 disabled:opacity-40 lg:hidden"
                 >
                   <Send className="size-4" />
                 </button>
@@ -215,7 +215,7 @@ export function CopilotoPageClient({
                   Pressione Enter para enviar. MentoAI pode apresentar informações imprecisas.
                 </p>
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <span className="size-1.5 shrink-0 rounded-full bg-menta" aria-hidden="true" />
+                  <span className="size-1.5 shrink-0 rounded-full bg-menta-strong" aria-hidden="true" />
                   <p className="text-legenda leading-legenda text-neutro-muted">
                     Histórico salvo automaticamente
                   </p>
@@ -225,7 +225,7 @@ export function CopilotoPageClient({
           </>
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-16 text-center">
-            <p className="text-subtitulo font-medium text-navy">Nenhuma conversa aberta</p>
+            <p className="text-subtitulo font-medium text-heading">Nenhuma conversa aberta</p>
             <p className="max-w-100 text-corpo text-neutro-muted">
               Crie uma conversa nova para perguntar ao Copiloto sobre um cliente ou uma reunião.
             </p>

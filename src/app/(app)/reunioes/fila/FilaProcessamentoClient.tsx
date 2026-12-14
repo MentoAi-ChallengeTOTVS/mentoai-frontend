@@ -61,7 +61,7 @@ export function FilaProcessamentoClient() {
 
   if (!estado) {
     return offline
-      ? <p role="alert" className="text-corpo text-sinal-risco-churn">Não foi possível carregar a fila de processamento.</p>
+      ? <p role="alert" className="text-corpo text-sinal-risco-churn-ink">Não foi possível carregar a fila de processamento.</p>
       : <p role="status" className="text-corpo text-neutro-muted">Carregando fila de processamento...</p>;
   }
 
@@ -70,14 +70,14 @@ export function FilaProcessamentoClient() {
   return (
     <>
       <div className="flex w-full flex-col items-start gap-1">
-        <p className="text-titulo leading-titulo font-medium text-navy">Fila de Processamento</p>
+        <p className="text-titulo leading-titulo font-medium text-heading">Fila de Processamento</p>
         <p className="text-caption leading-caption text-neutro-muted">
           Acompanhe o status das análises em andamento — atualiza automaticamente a cada 2s
         </p>
       </div>
 
       {offline && (
-        <div className="flex w-full items-center gap-2 rounded-lg border border-sinal-alerta bg-sinal-alerta/[0.08] px-4 py-2.5 text-legenda text-sinal-alerta">
+        <div className="flex w-full items-center gap-2 rounded-lg border border-sinal-alerta bg-sinal-alerta/[0.08] px-4 py-2.5 text-legenda text-sinal-alerta-ink">
           <WifiOff className="size-3.5 shrink-0" />
           Não foi possível atualizar a fila agora — mostrando o último status conhecido.
         </div>
@@ -86,8 +86,8 @@ export function FilaProcessamentoClient() {
       <div className="flex w-full flex-col items-start gap-4">
         <div className="flex w-full items-center gap-2">
           <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-menta opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-menta" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-menta-strong opacity-75" />
+            <span className="relative inline-flex size-2 rounded-full bg-menta-strong" />
           </span>
           <p className="text-corpo font-medium text-neutro-dark">
             Em andamento ({fila.length})
@@ -95,11 +95,11 @@ export function FilaProcessamentoClient() {
         </div>
 
         {fila.length === 0 ? (
-          <div className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-neutro-border bg-white p-8 text-center">
+          <div className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-neutro-border bg-surface p-8 text-center">
             <Hourglass className="size-5 text-neutro-muted" />
             <p className="text-corpo text-neutro-muted">
               Nenhuma análise em processamento no momento. Novas reuniões enviadas em{" "}
-              <Link href="/reunioes/nova" className="font-medium text-menta">
+              <Link href="/reunioes/nova" className="font-medium text-menta-ink">
                 Nova Reunião
               </Link>{" "}
               entram na fila automaticamente.
@@ -110,10 +110,10 @@ export function FilaProcessamentoClient() {
             {fila.map((item) => (
               <div
                 key={item.analiseId}
-                className="flex w-full flex-col items-stretch gap-3 rounded-lg border border-neutro-border bg-white p-4 sm:flex-row sm:items-center sm:gap-4"
+                className="flex w-full flex-col items-stretch gap-3 rounded-lg border border-neutro-border bg-surface p-4 sm:flex-row sm:items-center sm:gap-4"
               >
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                  <p className="w-full truncate text-corpo font-medium text-navy">
+                  <p className="w-full truncate text-corpo font-medium text-heading">
                     {item.clienteNome}
                   </p>
                   <div className="flex items-center gap-3 text-legenda leading-legenda text-neutro-muted">
@@ -137,18 +137,18 @@ export function FilaProcessamentoClient() {
           <p className="text-corpo font-medium text-neutro-dark">
             Finalizadas recentemente ({finalizados.length})
           </p>
-          <div className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-white">
+          <div className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-surface">
             {finalizados.map((item, i) => (
               <Link
                 key={item.analiseId}
                 href={`/reunioes/${item.reuniaoId}`}
                 className={
                   "flex w-full items-center gap-4 border-b border-neutro-border px-4 py-3.5 last:border-b-0 transition-colors hover:bg-neutro-background" +
-                  (i % 2 === 1 ? " bg-[#f8fafc]" : "")
+                  (i % 2 === 1 ? " bg-surface-muted" : "")
                 }
               >
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                  <p className="w-full truncate text-corpo text-navy">{item.clienteNome}</p>
+                  <p className="w-full truncate text-corpo text-heading">{item.clienteNome}</p>
                   <p className="text-legenda text-neutro-muted">
                     {item.status === "ERRO"
                       ? (item.mensagemErro ?? "Erro no processamento")

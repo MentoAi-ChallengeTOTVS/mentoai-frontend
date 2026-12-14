@@ -30,7 +30,11 @@ export function BuscaGlobalOverlay({ onClose }: { onClose: () => void }) {
   // Foco no campo assim que abre — é um painel de busca, digitar é a primeira
   // coisa que se quer fazer.
   useEffect(() => {
+    const previousFocus = document.activeElement;
     inputRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
   }, []);
 
   // Esc fecha, como qualquer overlay.
