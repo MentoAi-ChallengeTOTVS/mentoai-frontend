@@ -17,7 +17,7 @@ export function ButtonPrimary({
     <button
       type="button"
       className={clsx(
-        "flex h-10 items-center gap-2 rounded-md bg-menta px-4 text-corpo text-white transition-opacity hover:opacity-90 disabled:opacity-50",
+        "action-button primary-button flex min-h-11 items-center gap-2 rounded-md px-4 py-2 text-corpo font-semibold text-white disabled:cursor-not-allowed",
         className
       )}
       data-node-id="15:230"
@@ -25,7 +25,7 @@ export function ButtonPrimary({
       {...props}
     >
       {icon && <span className="flex size-4 shrink-0 items-center justify-center">{icon}</span>}
-      <span className="whitespace-nowrap">{children}</span>
+      <span className="min-w-0">{children}</span>
     </button>
   );
 }

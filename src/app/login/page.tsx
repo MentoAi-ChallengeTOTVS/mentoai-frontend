@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CardLoginForm } from "@/components/design-system/Cards";
 import { PanelBoasVindasLogin } from "@/components/design-system/Panels";
 import { useAuth } from "@/lib/auth";
+import { ThemeToggle } from "@/components/design-system/ThemeToggle";
 
 /**
  * Tela Login (Figma: frame "login-mentoai", 65:501) — feature F01, issue
@@ -24,7 +25,7 @@ export default function LoginPage() {
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!carregando && usuario) router.replace("/clientes");
+    if (!carregando && usuario) router.replace("/dashboard");
   }, [carregando, usuario, router]);
 
   async function handleSubmit({ email, senha }: { email: string; senha: string }) {
@@ -33,7 +34,7 @@ export default function LoginPage() {
     const resultado = await login(email, senha);
     setEnviando(false);
     if (resultado.ok) {
-      router.replace("/clientes");
+      router.replace("/dashboard");
     } else {
       setErro(resultado.erro);
     }
@@ -45,16 +46,17 @@ export default function LoginPage() {
 
   return (
     <div
-      className="flex min-h-screen w-full flex-col items-stretch lg:flex-row"
+      className="relative flex min-h-screen w-full flex-col items-stretch lg:flex-row"
       data-node-id="65:501"
       data-name="login-mentoai"
     >
-      <div className="flex flex-1 flex-col items-start justify-center gap-6 bg-navy p-6 sm:p-10 lg:gap-10 lg:p-20">
+      <ThemeToggle className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />
+      <div className="auth-decoration flex flex-1 flex-col items-start justify-center gap-6 bg-navy p-6 pt-20 sm:p-10 sm:pt-20 lg:gap-10 lg:p-20">
         <PanelBoasVindasLogin />
       </div>
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 bg-neutro-background p-6 py-10 sm:p-10">
+      <div className="page-enter flex flex-1 flex-col items-center justify-center gap-4 bg-neutro-background p-6 py-10 sm:p-10">
         <CardLoginForm onSubmit={handleSubmit} loading={enviando} className="w-full max-w-[420px]" />
-        {erro && <p className="text-caption leading-caption text-sinal-risco-churn">{erro}</p>}
+        {erro && <p className="text-caption leading-caption text-sinal-risco-churn-ink">{erro}</p>}
       </div>
     </div>
   );

@@ -3,28 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import clsx from "clsx";
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 import {
-  Search,
-  LayoutDashboard,
-  Users,
-  Calendar,
-  Bell,
-  Sparkles,
-  Star,
-  LogOut,
-  X,
+  Search, LayoutDashboard, Users, Calendar, Bell, Sparkles,
+  X, Plus, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import type { PerfilUsuario } from "@/types/domain";
-
-/**
- * Sidebar/Main (Figma node 15:229) e Sidebar/Admin (105:939).
- *
- * As duas variantes do Figma são, na prática, o mesmo componente com um
- * item extra ("Usuários", dentro de uma seção "Administração") quando o
- * usuário logado tem perfil DIRETOR_COMERCIAL — implementadas aqui como
- * uma única Sidebar parametrizada por `perfil`, em vez de duplicar o
- * componente.
- */
+import { useSidebarPreference } from "@/lib/sidebar-preference";
+import { AccountMenu } from "./AccountMenu";
+import { SidebarTooltip } from "./SidebarTooltip";
 
 type NavItem = {
   href: string;
@@ -40,241 +27,151 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/copiloto", label: "Copiloto", icon: Sparkles },
 ];
 
-const ADMIN_NAV_ITEMS: NavItem[] = [
-  { href: "/usuarios", label: "Usuários", icon: Users },
-];
-
-const PERFIL_LABEL: Record<PerfilUsuario, string> = {
-  EXECUTIVO_COMERCIAL: "Executivo Comercial",
-  DIRETOR_COMERCIAL: "Diretor Comercial",
-};
-
 export interface SidebarProps {
-  /** Rota ativa (ex.: "/clientes") — controla o item destacado. */
   activeHref: string;
-  /** Perfil do usuário logado — DIRETOR_COMERCIAL vê a seção Administração. */
   perfil: PerfilUsuario;
   userName: string;
-  /** Abre o painel de Busca Global (item "Buscar" no topo da sidebar). */
-  onOpenSearch?: () => void;
-  /** Abre o modal "Avaliar o MentoAI" (item extra, fora do backlog oficial). */
+  onOpenSearch?: (trigger: HTMLButtonElement) => void;
   onOpenAvaliacao?: () => void;
-  /**
-   * Ação de logout (issue #60) — quando presente, mostra um ícone de sair
-   * no rodapé, ao lado das informações do usuário. Sem handler, o ícone
-   * não aparece (ex.: no showcase do design system, sem sessão real).
-   */
   onLogout?: () => void;
-  /** Rota do "Meu Perfil" (issue #60) pra onde o bloco do usuário aponta. */
   perfilHref?: string;
-  /**
-   * Responsivo (25/08/2026) — abaixo de `lg` a Sidebar vira um painel
-   * off-canvas (fixed, some da tela por padrão) em vez de ficar sempre
-   * visível. `mobileOpen` controla se está aberta; sem `onMobileClose`, o
-   * botão de fechar e o backdrop não aparecem (mesmo racional de
-   * `onLogout` acima — comportamento opcional, cai pro padrão "sempre
-   * visível" de telas grandes quando não usado).
-   */
   mobileOpen?: boolean;
   onMobileClose?: () => void;
+  mobileTriggerRef?: RefObject<HTMLButtonElement | null>;
   className?: string;
 }
 
-function NavLink({
-  item,
-  active,
-  onNavigate,
-}: {
+function subscribePlatform() { return () => {}; }
+function isMac() { return /Mac|iPhone|iPad/.test(navigator.platform); }
+function serverPlatform() { return false; }
+
+function NavLink({ item, active, collapsed, onNavigate }: {
   item: NavItem;
   active: boolean;
-  /** Responsivo (25/08/2026) — fecha o painel mobile ao navegar (só tem efeito nesse modo). */
-  onNavigate?: () => void;
+  collapsed: boolean;
+  onNavigate: () => void;
 }) {
   const Icon = item.icon;
   return (
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      className="flex h-12 w-full items-center gap-3 px-4"
-      data-figma-node={item.href}
-    >
-      <span className="flex size-[18px] shrink-0 items-center justify-center">
-        <Icon
-          className={clsx(
-            "size-[18px]",
-            active ? "text-white" : "text-sidebar-muted"
-          )}
-        />
-      </span>
-      <span
-        className={clsx(
-          "text-corpo leading-corpo",
-          active ? "text-white" : "text-sidebar-muted"
-        )}
-      >
-        {item.label}
-      </span>
-    </Link>
+    <li>
+      <SidebarTooltip label={item.label} enabled={collapsed}>
+        <Link href={item.href} onClick={onNavigate} aria-label={item.label} aria-current={active ? "page" : undefined} className="sidebar-item sidebar-nav-link nav-link" data-figma-node={item.href}>
+          <span aria-hidden="true"><Icon className="nav-icon size-5 shrink-0" /></span>
+          <span className="sidebar-label truncate">{item.label}</span>
+        </Link>
+      </SidebarTooltip>
+    </li>
   );
 }
 
 export function Sidebar({
-  activeHref,
-  perfil,
-  userName,
-  onOpenSearch,
-  onOpenAvaliacao,
-  onLogout,
-  perfilHref = "/perfil",
-  mobileOpen = false,
-  onMobileClose,
-  className,
+  activeHref, perfil, userName, onOpenSearch, onOpenAvaliacao, onLogout,
+  perfilHref = "/perfil", mobileOpen = false, onMobileClose, mobileTriggerRef, className,
 }: SidebarProps) {
+  const { collapsed, toggleCollapsed } = useSidebarPreference();
+  const mac = useSyncExternalStore(subscribePlatform, isMac, serverPlatform);
+  const panelRef = useRef<HTMLElement>(null);
   const isDiretor = perfil === "DIRETOR_COMERCIAL";
+
+  function navigate() {
+    onMobileClose?.();
+  }
+
+  useEffect(() => {
+    if (!mobileOpen || !window.matchMedia("(max-width: 1023px)").matches) return;
+    const previousFocus = mobileTriggerRef?.current ?? document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector<HTMLButtonElement>('button[aria-label="Fechar menu"]')?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      if (event.key === "Escape") onMobileClose?.();
+      if (event.key !== "Tab") return;
+      const elements = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? [])
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    const media = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => { if (media.matches) onMobileClose?.(); };
+    media.addEventListener("change", onDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKey);
+      media.removeEventListener("change", onDesktop);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected && previousFocus.getClientRects().length > 0) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
+  }, [mobileOpen, mobileTriggerRef, onMobileClose]);
 
   return (
     <>
-      {/* Backdrop — só existe (e só é clicável) enquanto o painel mobile está aberto; some em telas lg+. */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-          onClick={onMobileClose}
-          aria-hidden="true"
+      <div className="sidebar-backdrop fixed inset-0 z-40 lg:hidden" data-open={mobileOpen} onClick={navigate} aria-hidden="true" />
+      <aside ref={panelRef} id="menu-principal" aria-label="Menu principal" data-collapsed={collapsed} data-mobile-open={mobileOpen}
+        className={clsx("sidebar-panel sidebar", mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full", "lg:visible lg:translate-x-0", className)}
+        data-node-id={isDiretor ? "105:939" : "15:229"} data-name={isDiretor ? "Sidebar/Admin" : "Sidebar/Main"}>
+        <div className="sidebar-header">
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <Link href="/dashboard" onClick={navigate} aria-label="MentoAI — ir para o dashboard" className="sidebar-brand flex min-w-0 items-center gap-3 rounded-xl">
+              <Image src="/logo-mentoai.png" alt="" width={36} height={36} className="size-9 shrink-0" priority />
+              <span className="sidebar-label flex flex-col whitespace-nowrap">
+                <span className="text-subtitulo font-semibold tracking-tight text-white">MentoAI</span>
+                <span className="text-caption text-menta-clara">by TOTVS</span>
+              </span>
+            </Link>
+            <button type="button" onClick={navigate} aria-label="Fechar menu" className="flex size-11 shrink-0 items-center justify-center rounded-xl text-sidebar-muted hover:bg-white/10 hover:text-white lg:hidden"><X className="size-5" aria-hidden /></button>
+          </div>
+          <button type="button" onClick={toggleCollapsed} aria-label={collapsed ? "Expandir menu" : "Recolher menu"} aria-expanded={!collapsed} aria-controls="sidebar-navigation" title={collapsed ? "Expandir menu" : "Recolher menu"} className="sidebar-collapse hidden lg:flex">
+            {collapsed ? <ChevronRight className="size-4" aria-hidden /> : <ChevronLeft className="size-4" aria-hidden />}
+          </button>
+          <div className="mt-5 flex flex-col gap-2">
+            <SidebarTooltip label={`Buscar (${mac ? "⌘" : "Ctrl"}+K)`} enabled={collapsed}>
+              <button type="button" onClick={event => onOpenSearch?.(event.currentTarget)} disabled={!onOpenSearch} aria-label="Buscar clientes e reuniões" aria-keyshortcuts={mac ? "Meta+k" : "Control+k"} className="sidebar-item sidebar-search">
+                <Search className="size-5 shrink-0" aria-hidden />
+                <span className="sidebar-label min-w-0 flex-1 truncate text-left">Buscar</span>
+                <kbd className="sidebar-label hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-sidebar-muted lg:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
+              </button>
+            </SidebarTooltip>
+            <SidebarTooltip label="Nova reunião" enabled={collapsed}>
+              <Link href="/reunioes/nova" onClick={navigate} aria-label="Nova reunião" className="sidebar-item sidebar-primary"><Plus className="size-5 shrink-0" aria-hidden /><span className="sidebar-label">Nova reunião</span></Link>
+            </SidebarTooltip>
+          </div>
+        </div>
+
+        <nav id="sidebar-navigation" aria-label="Funcionalidades" className="sidebar-navigation">
+          <p className="sidebar-label sidebar-section-label">Navegação</p>
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map(item => <NavLink key={item.href} item={item} active={activeHref === item.href || activeHref.startsWith(`${item.href}/`)} collapsed={collapsed} onNavigate={navigate} />)}
+          </ul>
+          {isDiretor && <div className="mt-5 border-t border-white/10 pt-4">
+            <p className="sidebar-label sidebar-section-label">Administração</p>
+            <ul><NavLink item={{ href: "/usuarios", label: "Usuários", icon: Users }} active={activeHref === "/usuarios" || activeHref.startsWith("/usuarios/")} collapsed={collapsed} onNavigate={navigate} /></ul>
+          </div>}
+        </nav>
+
+        <AccountMenu
+          key={`${activeHref}:${mobileOpen}:${collapsed}`}
+          activeHref={activeHref}
+          perfil={perfil}
+          userName={userName}
+          placement="sidebar"
+          collapsed={collapsed}
+          perfilHref={perfilHref}
+          onNavigate={navigate}
+          onOpenAvaliacao={onOpenAvaliacao}
+          onLogout={onLogout}
         />
-      )}
-      <div
-        className={clsx(
-          // Abaixo de lg: painel fixo, fora da tela por padrão (-translate-x-full),
-          // desliza pra dentro quando mobileOpen. Em lg+: volta a ser um item de
-          // flex normal, sempre visível — h-screen em vez do h-[900px] fixo do
-          // frame do Figma, pra esticar com a viewport numa página real.
-          "fixed inset-y-0 left-0 z-50 flex h-dvh w-[260px] shrink-0 flex-col justify-between bg-navy py-6 transition-transform duration-200 ease-out",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
-          "lg:static lg:z-auto lg:w-[220px] lg:translate-x-0",
-          className
-        )}
-        data-node-id={isDiretor ? "105:939" : "15:229"}
-        data-name={isDiretor ? "Sidebar/Admin" : "Sidebar/Main"}
-      >
-      <div className="flex w-full flex-col items-start gap-8">
-        {/* logo-container */}
-        <div className="flex w-full items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <Image src="/logo-mentoai.png" alt="" width={36} height={36} className="size-9 shrink-0" priority />
-            <div className="flex flex-col items-start whitespace-nowrap">
-              <p className="text-subtitulo leading-subtitulo font-medium text-white">
-                MentoAI
-              </p>
-              <p className="text-caption leading-caption text-menta-clara">
-                by TOTVS
-              </p>
-            </div>
-          </div>
-          {/* Botão de fechar — só existe em telas mobile (lg:hidden), acompanha o backdrop. */}
-          <button
-            type="button"
-            onClick={onMobileClose}
-            aria-label="Fechar menu"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full text-sidebar-muted hover:text-white lg:hidden"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
-        {/* nav-list */}
-        <div className="flex w-full flex-col items-start gap-1">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="flex h-12 w-full items-center gap-3 px-4 text-left"
-          >
-            <span className="flex size-[18px] shrink-0 items-center justify-center">
-              <Search className="size-[18px] text-sidebar-muted" />
-            </span>
-            <span className="text-corpo leading-corpo text-sidebar-muted">
-              Buscar
-            </span>
-          </button>
-
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.href}
-              item={item}
-              active={activeHref === item.href || activeHref.startsWith(`${item.href}/`)}
-              onNavigate={onMobileClose}
-            />
-          ))}
-
-          {isDiretor && (
-            <>
-              <div className="w-full px-4 pb-2 pt-4">
-                <p className="text-caption leading-caption text-neutro-muted">
-                  Administração
-                </p>
-              </div>
-              {ADMIN_NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.href}
-                  item={item}
-                  active={activeHref === item.href || activeHref.startsWith(`${item.href}/`)}
-                  onNavigate={onMobileClose}
-                />
-              ))}
-            </>
-          )}
-
-          {/* nav-divider */}
-          <div className="w-full px-4 py-[6px]">
-            <div className="h-px w-full bg-neutro-border/40" />
-          </div>
-
-          {/* nav-item-rating — item extra "Avaliar o MentoAI", fora do backlog oficial */}
-          <button
-            type="button"
-            onClick={onOpenAvaliacao}
-            className="flex h-12 w-full items-center gap-3 px-6 text-left"
-          >
-            <span className="flex size-[18px] shrink-0 items-center justify-center">
-              <Star className="size-[18px] text-neutro-border" />
-            </span>
-            <span className="text-corpo leading-corpo text-neutro-border">
-              Avaliar o MentoAI
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* sidebar-footer */}
-      <div className="flex w-full items-center gap-2 px-4">
-        <Link href={perfilHref} onClick={onMobileClose} className="flex min-w-0 flex-1 items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-menta-clara text-sm font-medium text-navy">
-            {userName
-              .split(" ")
-              .slice(0, 2)
-              .map((n) => n[0])
-              .join("")}
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col items-start whitespace-nowrap">
-            <p className="w-full truncate text-legenda leading-legenda text-white">
-              {userName}
-            </p>
-            <p className="w-full truncate text-caption leading-caption text-sidebar-muted-2">
-              {PERFIL_LABEL[perfil]}
-            </p>
-          </div>
-        </Link>
-        {onLogout && (
-          <button
-            type="button"
-            onClick={onLogout}
-            aria-label="Sair"
-            className="flex shrink-0 items-center justify-center rounded p-1.5 text-sidebar-muted-2 hover:text-white"
-          >
-            <LogOut className="size-4" />
-          </button>
-        )}
-      </div>
-      </div>
+      </aside>
     </>
   );
 }

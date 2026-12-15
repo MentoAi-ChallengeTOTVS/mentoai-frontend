@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { Star, XCircle } from "lucide-react";
 import { ButtonPrimary } from "./Button";
@@ -36,7 +36,7 @@ export function StarRating({
           <Star
             className={clsx(
               "size-full",
-              n <= exibido ? "fill-menta text-menta" : "fill-transparent text-neutro-border"
+              n <= exibido ? "fill-menta text-menta-ink" : "fill-transparent text-neutro-border"
             )}
             strokeWidth={1.5}
           />
@@ -62,6 +62,7 @@ export function ModalAvaliarServico({
   enviando = false,
   erro = null,
   sucesso = false,
+  returnFocusTo,
   className,
 }: {
   aberto: boolean;
@@ -83,28 +84,54 @@ export function ModalAvaliarServico({
   /** Mensagem de erro do envio, exibida acima das ações. */
   erro?: string | null;
   sucesso?: boolean;
+  returnFocusTo?: HTMLElement | null;
   className?: string;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!aberto) return;
+    const previousFocus = returnFocusTo ?? document.activeElement;
+    dialogRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+    };
+  }, [aberto, returnFocusTo]);
+
   if (!aberto) return null;
 
   return (
     <div
-      className={clsx("fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4", className)}
+      className={clsx("overlay-backdrop fixed inset-0 z-50 flex items-center justify-center p-4", className)}
       data-node-id="132:1489"
       data-name="Modal/Avaliar-Servico"
     >
       <div
-        className="relative flex w-full max-w-[480px] flex-col items-start gap-6 rounded-xl bg-white p-8 shadow-[0px_8px_12px_rgba(0,0,0,0.1)]"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="overlay-panel panel-surface relative flex max-h-full w-full max-w-[480px] flex-col items-start gap-6 overflow-y-auto overscroll-contain rounded-xl p-5 outline-none sm:p-8 [&>*]:shrink-0"
         role="dialog"
         aria-modal="true"
         aria-label="Avalie sua experiência com o MentoAI"
+        onKeyDown={event => {
+          if (event.key !== "Tab") return;
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), textarea:not(:disabled), input:not(:disabled)");
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          const current = document.activeElement;
+          const wrap = event.shiftKey ? current === first || current === event.currentTarget : current === last;
+          if (!first || wrap) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          }
+        }}
       >
         <button
           type="button"
           onClick={onClose}
           disabled={enviando}
           aria-label="Fechar"
-          className="absolute right-6 top-6 flex size-8 items-center justify-center rounded-full"
+          className="action-button header-control absolute right-4 top-4 inline-flex size-11 sm:right-6 sm:top-6"
         >
           <XCircle className="size-4 text-neutro-muted" />
         </button>
@@ -112,7 +139,7 @@ export function ModalAvaliarServico({
         {sucesso ? (
           <div className="flex w-full flex-col items-start gap-6">
             <div className="flex w-full flex-col items-start gap-2">
-              <p className="w-full text-subtitulo font-medium text-neutro-dark">Obrigado pelo seu feedback!</p>
+              <p className="w-full pr-9 text-subtitulo font-medium text-neutro-dark">Obrigado pelo seu feedback!</p>
               <p className="w-full text-corpo text-neutro-muted">
                 Sua avaliação foi enviada e nos ajuda a melhorar o MentoAI.
               </p>
@@ -124,15 +151,15 @@ export function ModalAvaliarServico({
         ) : (
           <>
             <div className="flex w-full flex-col items-start gap-2">
-          <p className="w-full text-subtitulo font-medium text-neutro-dark">
-            Avalie sua experiência com o MentoAI
-          </p>
-          <p className="w-full text-corpo text-neutro-muted">
-            Seu feedback ajuda a melhorar o copiloto comercial.
-          </p>
+              <p className="w-full pr-9 text-subtitulo font-medium text-neutro-dark">
+                Avalie sua experiência com o MentoAI
+              </p>
+              <p className="w-full text-corpo text-neutro-muted">
+                Seu feedback ajuda a melhorar o copiloto comercial.
+              </p>
             </div>
 
-            <StarRating value={nota} onChange={enviando ? undefined : onNotaChange} className="w-full" />
+            <StarRating value={nota} onChange={enviando ? undefined : onNotaChange} className="w-full flex-wrap" />
 
             <textarea
               value={comentario}
@@ -159,7 +186,7 @@ export function ModalAvaliarServico({
 
             <div className="flex w-full flex-col items-center gap-4">
               {erro && (
-                <p role="alert" className="w-full text-caption leading-caption text-sinal-risco-churn">{erro}</p>
+                <p role="alert" className="w-full text-caption leading-caption text-sinal-risco-churn-ink">{erro}</p>
               )}
           {/* Sem nota escolhida não há o que enviar — o comentário sozinho não
               é uma avaliação. Enquanto isso o botão fica desabilitado. */}

@@ -53,8 +53,8 @@ function ChipFiltro({
       className={clsx(
         "flex h-8 shrink-0 items-center rounded-full border px-3.5 text-legenda leading-legenda transition-colors",
         ativo
-          ? "border-menta bg-menta-suave font-medium text-menta"
-          : "border-neutro-border bg-white text-neutro-dark hover:bg-neutro-background"
+          ? "border-menta bg-menta-suave font-medium text-menta-ink"
+          : "border-neutro-border bg-surface text-neutro-dark hover:bg-neutro-background"
       )}
     >
       {label}
@@ -150,22 +150,22 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
     <>
       <div className="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col items-start gap-1">
-          <p className="text-titulo leading-titulo font-medium text-navy">Central de Alertas</p>
+          <p className="text-titulo leading-titulo font-medium text-heading">Central de Alertas</p>
           <p className="text-legenda leading-legenda text-sidebar-muted-2">
             Monitore sinais comerciais críticos, riscos de churn e oportunidades detectados pela IA
             nas conversas
           </p>
         </div>
         {naoLidos > 0 && (
-          <div className="flex shrink-0 items-start rounded-xl bg-sinal-risco-churn px-3 py-1">
-            <p className="whitespace-nowrap text-caption leading-caption text-white">
+          <div className="flex shrink-0 items-start rounded-xl bg-sinal-risco-churn/10 px-3 py-1">
+            <p className="whitespace-nowrap text-caption leading-caption text-sinal-risco-churn-ink">
               {naoLidos} não {naoLidos === 1 ? "lido" : "lidos"}
             </p>
           </div>
         )}
       </div>
 
-      <div className="flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-4 lg:flex-row lg:items-center lg:gap-6">
+      <div className="flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-4 lg:flex-row lg:items-center lg:gap-6">
         <GrupoChips
           titulo="Prioridade:"
           opcoes={OPCOES_PRIORIDADE}
@@ -183,16 +183,16 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
       </div>
 
       <div
-        className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-white"
+        className="flex w-full flex-col items-start overflow-hidden rounded-lg border border-neutro-border bg-surface"
         data-node-id="84:723"
         data-name="table-card"
       >
-        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-[#f8fafc] px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 sm:flex">
+        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 xl:flex">
           <p className="w-55 shrink-0">DATA</p>
           <p className="flex-1">MOTIVO DO ALERTA (ANÁLISE COMERCIAL IA)</p>
           <p className="w-30 shrink-0 text-center">PRIORIDADE</p>
           <p className="w-30 shrink-0 text-right">STATUS</p>
-          <p className="w-40 shrink-0 text-right">AÇÕES</p>
+          <p className="w-48 shrink-0 text-right">AÇÕES</p>
         </div>
 
         {itensDaPagina.length === 0 ? (
@@ -213,7 +213,7 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
                     {item.reuniaoId !== null && (
                       <Link
                         href={`/reunioes/${item.reuniaoId}`}
-                        className="whitespace-nowrap text-legenda font-medium text-menta hover:underline"
+                        className="whitespace-nowrap text-legenda font-medium text-menta-ink hover:underline"
                       >
                         Ver análise
                       </Link>
@@ -236,7 +236,7 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
         )}
       </div>
 
-      <div className="flex w-full flex-col items-stretch gap-3 rounded-lg border border-neutro-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="flex w-full flex-col items-stretch gap-3 rounded-lg border border-neutro-border bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p className="text-legenda leading-legenda text-neutro-muted">
           Exibindo {itensDaPagina.length} de {filtrados.length}{" "}
           {filtrados.length === 1 ? "alerta comercial" : "alertas comerciais"}
@@ -251,7 +251,7 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
               className={clsx(
                 "flex size-7 items-center justify-center rounded text-caption leading-caption transition-colors",
                 n === paginaAtual
-                  ? "bg-menta font-medium text-white"
+                  ? "bg-menta-strong font-medium text-white"
                   : "border border-neutro-border text-sidebar-muted-2 hover:bg-neutro-background"
               )}
             >

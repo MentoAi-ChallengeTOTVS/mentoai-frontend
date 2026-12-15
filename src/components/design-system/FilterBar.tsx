@@ -29,29 +29,25 @@ export function FilterBar({
   return (
     <div
       className={clsx(
-        // Responsivo (25/08/2026): abaixo de lg os filtros + busca empilham
-        // em coluna cheia; o espaçador flexível que empurra a busca pra
-        // direita só faz sentido na linha única de lg+, então some no mobile.
-        "flex w-full flex-col items-stretch gap-4 rounded-lg border border-neutro-border bg-white p-5 lg:flex-row lg:items-end",
+        "flex w-full flex-col items-stretch gap-4 rounded-lg border border-neutro-border bg-surface p-5 xl:flex-row xl:items-end",
         className
       )}
       data-node-id="59:670"
       data-name="Filter-Bar"
     >
-      <div className="flex w-full flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap lg:contents">
+      <div className="flex w-full flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap xl:contents">
         {children}
       </div>
-      <div className="hidden min-w-px flex-1 lg:block" />
-      <div className="flex w-full flex-col items-start gap-1.5 lg:w-80 lg:shrink-0">
+      <div className="flex w-full min-w-0 flex-col items-start gap-1.5 xl:ml-auto xl:w-80">
         <p className="text-legenda text-neutro-muted">{searchLabel}</p>
-        <div className="flex h-10 w-full items-center gap-2 rounded-md border border-neutro-border bg-white px-3">
+        <div className="flex h-10 w-full items-center gap-2 rounded-md border border-neutro-border bg-surface px-3">
           <Search className="size-4 shrink-0 text-sidebar-muted-2" />
           <input
             type="text"
             value={searchValue}
             onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder={searchPlaceholder}
-            className="flex-1 text-corpo text-navy placeholder:text-sidebar-muted-2 focus:outline-none"
+            className="min-w-0 flex-1 text-corpo text-heading placeholder:text-sidebar-muted-2 focus:outline-none"
           />
         </div>
       </div>
@@ -79,7 +75,7 @@ export function FilterSelect({
         <select
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
-          className="h-10 w-full appearance-none rounded-md border border-neutro-border bg-white px-3 text-corpo text-navy focus:outline-none"
+          className="h-10 w-full appearance-none rounded-md border border-neutro-border bg-surface px-3 text-corpo text-heading focus:outline-none"
         >
           {options.map((opt) => (
             <option key={opt} value={opt}>

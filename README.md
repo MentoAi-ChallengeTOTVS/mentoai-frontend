@@ -4,6 +4,10 @@ Scaffold inicial do frontend do MentoAI, gerado a partir do arquivo real do Figm
 
 ## Como rodar
 
+A interface oferece temas claro e escuro pelo botão de sol/lua no cabeçalho e nas telas de acesso. Na primeira visita, acompanha o sistema; a escolha manual é salva em `localStorage` (`mentoai-theme`) e sincronizada entre abas. As animações respeitam a preferência de movimento reduzido do dispositivo. Após o login, a página inicial é o Dashboard, com atalhos para Clientes, Nova reunião e Copiloto.
+
+No computador, a barra lateral pode ser recolhida para ícones; a preferência é salva em `mentoai-sidebar-collapsed`. No celular, os nomes permanecem visíveis no painel de navegação. O botão “Nova reunião” inicia o envio de transcrição, e a busca também abre com `Ctrl+K` ou `⌘K`. Perfil, avaliação e saída ficam no menu da conta no rodapé.
+
 ```bash
 npm install
 npm run dev

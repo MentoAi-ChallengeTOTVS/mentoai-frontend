@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { ArrowDown, ArrowUp, CloudUpload, Eye, EyeOff } from "lucide-react";
 import {
@@ -12,6 +12,7 @@ import {
   BadgeTipoInsight,
 } from "./Badges";
 import { ButtonPrimary } from "./Button";
+import Link from "next/link";
 import type { AnaliseIA, PrioridadeAlerta, Severidade, TipoInsight, TipoSinalComercial } from "@/types/domain";
 
 /**
@@ -98,11 +99,11 @@ export function CardUploadTranscricao({
         className="hidden"
         onChange={(e) => e.target.files && onFilesSelected?.(e.target.files)}
       />
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-3xl bg-white shadow-[0px_2px_2px_rgba(0,0,0,0.03)]">
-        <CloudUpload className="size-6 text-menta" />
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-3xl bg-surface shadow-[0px_2px_2px_rgba(0,0,0,0.03)]">
+        <CloudUpload className="size-6 text-menta-ink" />
       </div>
       <div className="flex flex-col items-center gap-1.5">
-        <p className="text-subtitulo font-medium text-navy">
+        <p className="text-subtitulo font-medium text-heading">
           Arraste o arquivo ou clique para selecionar
         </p>
         <p className="text-corpo text-neutro-muted">{acceptDescription}</p>
@@ -127,7 +128,7 @@ export function CardLoginForm({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-8 rounded-xl bg-white p-10 shadow-[0px_8px_12px_rgba(15,42,69,0.08)]",
+        "flex w-full flex-col items-start gap-8 rounded-xl bg-surface p-6 shadow-[0px_8px_12px_rgba(15,42,69,0.08)] sm:p-10",
         className
       )}
       data-node-id="67:517"
@@ -157,6 +158,7 @@ export function CardLoginForm({
             <input
               type="email"
               name="email"
+                autoComplete="username"
               required
               placeholder="seu@email.com"
               className="h-11 w-full rounded-lg border border-neutro-border px-3 text-corpo text-neutro-dark placeholder:text-neutro-muted focus:outline-none focus:ring-2 focus:ring-menta-clara"
@@ -168,6 +170,7 @@ export function CardLoginForm({
               <input
                 type={showSenha ? "text" : "password"}
                 name="senha"
+                autoComplete="current-password"
                 required
                 placeholder="••••••••"
                 className="w-full flex-1 text-corpo text-neutro-dark placeholder:text-neutro-muted focus:outline-none"
@@ -184,6 +187,7 @@ export function CardLoginForm({
           </label>
         </div>
 
+        <Link href="/esqueci-senha" className="self-end rounded text-legenda font-medium text-menta-ink hover:underline">Esqueci minha senha</Link>
         <div className="flex w-full flex-col items-center">
           <ButtonPrimary type="submit" disabled={loading} className="w-full justify-center">
             {loading ? "Entrando..." : "Entrar"}
@@ -214,6 +218,7 @@ const INDICADOR_KPI_COR: Record<IndicadorKPI, string> = {
 export function CardKPI({
   titulo,
   valor,
+  icone,
   indicador,
   tendencia,
   legenda,
@@ -221,6 +226,7 @@ export function CardKPI({
 }: {
   titulo: string;
   valor: string | number;
+  icone?: ReactNode;
   indicador?: IndicadorKPI;
   /** Rodapé com seta e cor de variação (ex.: "+12 este mês"). */
   tendencia?: { direcao: "up" | "down"; texto: string };
@@ -235,27 +241,27 @@ export function CardKPI({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-3 rounded-lg border border-neutro-border bg-white p-5",
+        "dashboard-card flex w-full min-w-0 flex-col items-start gap-3 rounded-lg border border-neutro-border bg-surface p-4 sm:p-5",
         className
       )}
       data-node-id="82:703"
       data-name="Card/KPI"
     >
-      <div className="flex w-full items-center gap-2">
-        {indicador && (
-          <span
-            className={clsx("size-2 shrink-0 rounded-full", INDICADOR_KPI_COR[indicador])}
-            aria-hidden="true"
-          />
-        )}
-        <p className="text-legenda text-neutro-muted">{titulo}</p>
+      <div className="flex w-full items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          {indicador && (
+            <span className={clsx("size-2 shrink-0 rounded-full", INDICADOR_KPI_COR[indicador])} aria-hidden="true" />
+          )}
+          <p className="text-corpo font-medium text-heading">{titulo}</p>
+        </div>
+        {icone && <span className="dashboard-kpi-icon" aria-hidden="true">{icone}</span>}
       </div>
-      <p className="text-[36px] leading-[42px] font-bold text-neutro-dark">{valor}</p>
+      <p className="text-[2.5rem] leading-none font-semibold tracking-tight text-heading tabular-nums">{valor}</p>
       {tendencia ? (
         <div
           className={clsx(
             "flex items-center gap-1 text-caption leading-caption",
-            tendencia.direcao === "up" ? "text-menta" : "text-sinal-risco-churn"
+            tendencia.direcao === "up" ? "text-menta-ink" : "text-sinal-risco-churn-ink"
           )}
         >
           {tendencia.direcao === "up" ? (
@@ -263,7 +269,7 @@ export function CardKPI({
           ) : (
             <ArrowDown className="size-2.5" />
           )}
-          <span className="whitespace-nowrap">{tendencia.texto}</span>
+          <span>{tendencia.texto}</span>
         </div>
       ) : (
         legenda && <p className="text-caption leading-caption text-neutro-muted">{legenda}</p>
@@ -300,7 +306,7 @@ function CardListaIndicador({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id={nodeId}
@@ -337,7 +343,7 @@ export function CardSinaisRisco({
   return (
     <CardListaIndicador
       corIndicador="bg-sinal-risco-churn"
-      corNumero="text-sinal-risco-churn"
+      corNumero="text-sinal-risco-churn-ink"
       titulo="Sinais de Risco"
       quantidade={quantidade}
       legenda="sinais identificados no histórico"
@@ -361,7 +367,7 @@ export function CardOportunidades({
   return (
     <CardListaIndicador
       corIndicador="bg-sinal-oportunidade"
-      corNumero="text-sinal-oportunidade"
+      corNumero="text-sinal-oportunidade-ink"
       titulo="Oportunidades"
       quantidade={quantidade}
       legenda="oportunidades identificadas"
@@ -393,7 +399,7 @@ export function CardSugestaoEstrategica({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-3 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-3 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="127:1456"
@@ -423,27 +429,27 @@ export function CardClientesAtencao({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="82:716"
       data-name="Card/Clientes-Atencao"
     >
-      <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <p className="text-subtitulo font-medium text-neutro-dark">
             Clientes que Precisam de Atenção
           </p>
           <BadgeGeradoPorIA />
         </div>
-        <div className="flex items-start rounded-xl bg-sinal-risco-churn px-2.5 py-1">
-          <p className="whitespace-nowrap text-caption leading-caption text-white">
+        <div className="flex items-start rounded-xl bg-sinal-risco-churn/10 px-2.5 py-1">
+          <p className="whitespace-nowrap text-caption leading-caption text-sinal-risco-churn-ink">
             {clientes.length} {clientes.length === 1 ? "cliente" : "clientes"}
           </p>
         </div>
       </div>
       <div className="flex w-full flex-col items-start overflow-hidden rounded-md">
-        <div className="flex w-full items-start border-b border-neutro-border bg-[#f8fafc] px-3 py-2.5 text-legenda text-neutro-muted">
+        <div className="hidden w-full items-start border-b border-neutro-border bg-surface-muted px-3 py-2.5 text-legenda text-neutro-muted sm:flex">
           <p className="w-45 shrink-0">CLIENTE</p>
           <p className="flex-1">MOTIVO DO ALERTA</p>
           <p className="w-25 shrink-0 text-center">PRIORIDADE</p>
@@ -452,13 +458,13 @@ export function CardClientesAtencao({
           <div
             key={i}
             className={clsx(
-              "flex w-full items-center border-b border-neutro-border px-3 py-3.5 last:border-b-0",
-              i % 2 === 1 && "bg-[#f8fafc]"
+              "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-neutro-border px-3 py-3.5 last:border-b-0 sm:flex sm:gap-0",
+              i % 2 === 1 && "bg-surface-muted"
             )}
           >
-            <p className="w-45 shrink-0 truncate text-corpo text-navy">{row.cliente}</p>
-            <p className="flex-1 truncate text-corpo text-neutro-dark">{row.motivo}</p>
-            <div className="flex w-25 shrink-0 items-start justify-center">
+            <p className="min-w-0 truncate text-corpo text-heading sm:w-45 sm:shrink-0">{row.cliente}</p>
+            <p className="col-span-2 row-start-2 min-w-0 text-corpo text-neutro-dark sm:flex-1 sm:truncate">{row.motivo}</p>
+            <div className="col-start-2 row-start-1 flex shrink-0 items-start justify-center sm:w-25">
               <BadgePrioridade nivel={row.prioridade} />
             </div>
           </div>
@@ -537,13 +543,13 @@ export function CardTendenciaSinais({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-5 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-5 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="82:848"
       data-name="Card/Tendencia-Sinais"
     >
-      <div className="flex w-full items-center justify-between">
+      <div className="flex w-full flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <p className="text-subtitulo font-medium text-neutro-dark">
           Tendência de Sinais Comerciais
         </p>
@@ -645,7 +651,7 @@ export function CardResumoExecutivo({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="38:241"
@@ -696,7 +702,7 @@ export function CardHistoricoAnalises({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="38:473"
@@ -758,7 +764,7 @@ export function CardSinaisComerciais({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-node-id="38:343"
@@ -814,7 +820,7 @@ export function CardInsights({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-white p-6",
+        "flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6",
         className
       )}
       data-name="Card/Insights"

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { useAuth } from "@/lib/auth";
 
 /**
- * Canto superior direito do Dashboard: "Bom dia, Fernanda" + o mês corrente.
+ * Saudação do Dashboard com o primeiro nome e o mês corrente.
  *
  * É o único pedaço da tela que não é render puro de dado do serviço — depende
  * da sessão (`useAuth`, que só existe no client) e do relógio do usuário. Por
@@ -37,12 +37,12 @@ export function SaudacaoDashboard() {
   const agora = montado ? new Date() : null;
 
   return (
-    <div className="flex flex-col items-start gap-0.5 sm:items-end">
-      <p className="text-subtitulo leading-subtitulo font-medium text-navy">
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+      <p className="min-w-0 text-corpo font-medium text-white/90">
         {agora ? `${saudacaoPara(agora.getHours())}, ${primeiroNome}` : `Olá, ${primeiroNome}`}
       </p>
       {/* `first-letter:uppercase` porque o pt-BR devolve o mês em minúscula ("agosto 2026"). */}
-      <p className="min-h-4 text-legenda leading-legenda text-neutro-muted first-letter:uppercase">
+      <p className="text-legenda font-medium text-[#b9d4d9] first-letter:uppercase">
         {agora
           ? agora.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }).replace(" de ", " ")
           : ""}
