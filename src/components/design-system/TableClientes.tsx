@@ -70,8 +70,7 @@ export function RowCliente({
       data-node-id="105:1235"
       data-name="Table/Row-Cliente"
     >
-      {/* Linha de tabela — telas lg+, layout original do Figma. */}
-      <div className="hidden w-full items-center gap-4 px-6 py-4 lg:flex">
+      <div className="hidden w-full items-center gap-4 px-6 py-4 xl:flex">
         <p className="flex-1 truncate text-corpo text-heading">{cliente.nome}</p>
         <p className="w-50 shrink-0 truncate text-corpo text-sidebar-muted-2">{cliente.segmento}</p>
         <div className="flex w-30 shrink-0 items-center">
@@ -93,8 +92,7 @@ export function RowCliente({
         </div>
       </div>
 
-      {/* Card empilhado — abaixo de lg, a tabela vira uma lista de cards (responsivo, 25/08/2026). */}
-      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 lg:hidden">
+      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 xl:hidden">
         <div className="flex w-full items-start justify-between gap-3">
           <p className="min-w-0 flex-1 truncate text-corpo font-medium text-heading">{cliente.nome}</p>
           <BadgePorte porte={cliente.porte} className="shrink-0" />
@@ -129,9 +127,7 @@ export function TabelaClientesCabecalho({ className }: { className?: string }) {
   return (
     <div
       className={clsx(
-        // Responsivo (25/08/2026): cabeçalho da tabela só faz sentido no
-        // layout de colunas fixas de lg+ — some quando RowCliente vira card.
-        "hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda text-sidebar-muted-2 lg:flex",
+        "hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda text-sidebar-muted-2 xl:flex",
         className
       )}
       data-node-id="105:1229"

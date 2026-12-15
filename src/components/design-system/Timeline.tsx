@@ -37,7 +37,7 @@ export function ItemTimelineReuniao({
 }) {
   const conteudoCard = (
     <>
-      <div className="flex w-full items-center justify-between gap-3">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Calendar className="size-3.5 text-neutro-muted" />
           <span className="text-legenda text-neutro-muted">{formatData(reuniao.dataReuniao)}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { Star, XCircle } from "lucide-react";
 import { ButtonPrimary } from "./Button";
@@ -85,6 +85,17 @@ export function ModalAvaliarServico({
   sucesso?: boolean;
   className?: string;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!aberto) return;
+    const previousFocus = document.activeElement;
+    dialogRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
+  }, [aberto]);
+
   if (!aberto) return null;
 
   return (
@@ -94,10 +105,24 @@ export function ModalAvaliarServico({
       data-name="Modal/Avaliar-Servico"
     >
       <div
-        className="relative flex w-full max-w-[480px] flex-col items-start gap-6 rounded-xl bg-surface p-8 shadow-[0px_8px_12px_rgba(0,0,0,0.1)]"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative flex max-h-full w-full max-w-[480px] flex-col items-start gap-6 overflow-y-auto overscroll-contain rounded-xl bg-surface p-5 shadow-[0px_8px_12px_rgba(0,0,0,0.1)] outline-none sm:p-8 [&>*]:shrink-0"
         role="dialog"
         aria-modal="true"
         aria-label="Avalie sua experiência com o MentoAI"
+        onKeyDown={event => {
+          if (event.key !== "Tab") return;
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), textarea:not(:disabled), input:not(:disabled)");
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          const current = document.activeElement;
+          const wrap = event.shiftKey ? current === first || current === event.currentTarget : current === last;
+          if (!first || wrap) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          }
+        }}
       >
         <button
           type="button"
@@ -112,7 +137,7 @@ export function ModalAvaliarServico({
         {sucesso ? (
           <div className="flex w-full flex-col items-start gap-6">
             <div className="flex w-full flex-col items-start gap-2">
-              <p className="w-full text-subtitulo font-medium text-neutro-dark">Obrigado pelo seu feedback!</p>
+              <p className="w-full pr-9 text-subtitulo font-medium text-neutro-dark">Obrigado pelo seu feedback!</p>
               <p className="w-full text-corpo text-neutro-muted">
                 Sua avaliação foi enviada e nos ajuda a melhorar o MentoAI.
               </p>
@@ -124,15 +149,15 @@ export function ModalAvaliarServico({
         ) : (
           <>
             <div className="flex w-full flex-col items-start gap-2">
-          <p className="w-full text-subtitulo font-medium text-neutro-dark">
-            Avalie sua experiência com o MentoAI
-          </p>
-          <p className="w-full text-corpo text-neutro-muted">
-            Seu feedback ajuda a melhorar o copiloto comercial.
-          </p>
+              <p className="w-full pr-9 text-subtitulo font-medium text-neutro-dark">
+                Avalie sua experiência com o MentoAI
+              </p>
+              <p className="w-full text-corpo text-neutro-muted">
+                Seu feedback ajuda a melhorar o copiloto comercial.
+              </p>
             </div>
 
-            <StarRating value={nota} onChange={enviando ? undefined : onNotaChange} className="w-full" />
+            <StarRating value={nota} onChange={enviando ? undefined : onNotaChange} className="w-full flex-wrap" />
 
             <textarea
               value={comentario}

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import clsx from "clsx";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
-  Search, LayoutDashboard, Users, Calendar, Bell, Sparkles, Star,
-  LogOut, X, Plus, ChevronLeft, ChevronRight, ChevronsUpDown, UserRound,
+  Search, LayoutDashboard, Users, Calendar, Bell, Sparkles,
+  X, Plus, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import type { PerfilUsuario } from "@/types/domain";
 import { useSidebarPreference } from "@/lib/sidebar-preference";
+import { AccountMenu } from "./AccountMenu";
 import { SidebarTooltip } from "./SidebarTooltip";
 
 type NavItem = {
@@ -25,11 +26,6 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/alertas", label: "Alertas", icon: Bell },
   { href: "/copiloto", label: "Copiloto", icon: Sparkles },
 ];
-
-const PERFIL_LABEL: Record<PerfilUsuario, string> = {
-  EXECUTIVO_COMERCIAL: "Executivo Comercial",
-  DIRETOR_COMERCIAL: "Diretor Comercial",
-};
 
 export interface SidebarProps {
   activeHref: string;
@@ -73,15 +69,10 @@ export function Sidebar({
 }: SidebarProps) {
   const { collapsed, toggleCollapsed } = useSidebarPreference();
   const mac = useSyncExternalStore(subscribePlatform, isMac, serverPlatform);
-  const [accountOpen, setAccountOpen] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
-  const accountRef = useRef<HTMLDivElement>(null);
-  const accountButtonRef = useRef<HTMLButtonElement>(null);
   const isDiretor = perfil === "DIRETOR_COMERCIAL";
-  const initials = userName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("") || "M";
 
   function navigate() {
-    setAccountOpen(false);
     onMobileClose?.();
   }
 
@@ -96,7 +87,7 @@ export function Sidebar({
       if (event.key === "Escape") onMobileClose?.();
       if (event.key !== "Tab") return;
       const elements = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? [])
-        .filter(element => element.getClientRects().length > 0);
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
       const first = elements[0];
       const last = elements[elements.length - 1];
       if (!first || !last) return;
@@ -120,21 +111,6 @@ export function Sidebar({
     };
   }, [mobileOpen, onMobileClose]);
 
-  useEffect(() => {
-    if (!accountOpen) return;
-    accountRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
-    const onOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !accountRef.current?.contains(event.target)) setAccountOpen(false);
-    };
-    const onResize = () => setAccountOpen(false);
-    document.addEventListener("pointerdown", onOutside);
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.removeEventListener("pointerdown", onOutside);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [accountOpen]);
-
   return (
     <>
       {mobileOpen && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={navigate} aria-hidden="true" />}
@@ -152,12 +128,12 @@ export function Sidebar({
             </Link>
             <button type="button" onClick={navigate} aria-label="Fechar menu" className="flex size-11 shrink-0 items-center justify-center rounded-xl text-sidebar-muted hover:bg-white/10 hover:text-white lg:hidden"><X className="size-5" aria-hidden /></button>
           </div>
-          <button type="button" onClick={() => { setAccountOpen(false); toggleCollapsed(); }} aria-label={collapsed ? "Expandir menu" : "Recolher menu"} aria-expanded={!collapsed} aria-controls="sidebar-navigation" title={collapsed ? "Expandir menu" : "Recolher menu"} className="sidebar-collapse hidden lg:flex">
+          <button type="button" onClick={toggleCollapsed} aria-label={collapsed ? "Expandir menu" : "Recolher menu"} aria-expanded={!collapsed} aria-controls="sidebar-navigation" title={collapsed ? "Expandir menu" : "Recolher menu"} className="sidebar-collapse hidden lg:flex">
             {collapsed ? <ChevronRight className="size-4" aria-hidden /> : <ChevronLeft className="size-4" aria-hidden />}
           </button>
           <div className="mt-5 flex flex-col gap-2">
             <SidebarTooltip label={`Buscar (${mac ? "⌘" : "Ctrl"}+K)`} enabled={collapsed}>
-              <button type="button" onClick={() => { setAccountOpen(false); onOpenSearch?.(); }} disabled={!onOpenSearch} aria-label="Buscar clientes e reuniões" aria-keyshortcuts={mac ? "Meta+k" : "Control+k"} className="sidebar-item sidebar-search">
+              <button type="button" onClick={onOpenSearch} disabled={!onOpenSearch} aria-label="Buscar clientes e reuniões" aria-keyshortcuts={mac ? "Meta+k" : "Control+k"} className="sidebar-item sidebar-search">
                 <Search className="size-5 shrink-0" aria-hidden />
                 <span className="sidebar-label min-w-0 flex-1 truncate text-left">Buscar...</span>
                 <kbd className="sidebar-label hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-sidebar-muted lg:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
@@ -180,39 +156,18 @@ export function Sidebar({
           </div>}
         </nav>
 
-        <div ref={accountRef} className="sidebar-footer" onBlur={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setAccountOpen(false);
-        }}>
-          {accountOpen && <div id="sidebar-account-menu" role="menu" aria-label="Minha conta" className="sidebar-account-menu" onKeyDown={event => {
-            const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'));
-            const index = items.indexOf(document.activeElement as HTMLElement);
-            if (event.key === "Escape") {
-              event.preventDefault();
-              event.stopPropagation();
-              setAccountOpen(false);
-              accountButtonRef.current?.focus();
-            } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
-              event.preventDefault();
-              const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-              items[next]?.focus();
-            } else if (event.key === "Tab") {
-              setAccountOpen(false);
-              accountButtonRef.current?.focus();
-            }
-          }}>
-            <p className="px-3 pb-2 pt-1 text-caption font-medium text-neutro-muted">Minha conta</p>
-            <Link href={perfilHref} role="menuitem" onClick={navigate} aria-current={activeHref === perfilHref ? "page" : undefined} className="sidebar-account-action"><UserRound className="size-4" aria-hidden />Meu perfil</Link>
-            {onOpenAvaliacao && <button type="button" role="menuitem" onClick={() => { navigate(); onOpenAvaliacao(); }} className="sidebar-account-action"><Star className="size-4" aria-hidden />Avaliar o MentoAI</button>}
-            {onLogout && <div className="mt-1 border-t border-neutro-border pt-1"><button type="button" role="menuitem" onClick={() => { navigate(); onLogout(); }} className="sidebar-account-action text-sinal-risco-churn-ink"><LogOut className="size-4" aria-hidden />Sair</button></div>}
-          </div>}
-          <SidebarTooltip label={`${userName} — Minha conta`} enabled={collapsed && !accountOpen}>
-            <button ref={accountButtonRef} type="button" aria-label={`Minha conta: ${userName}, ${PERFIL_LABEL[perfil]}`} aria-haspopup="menu" aria-expanded={accountOpen} aria-controls={accountOpen ? "sidebar-account-menu" : undefined} onClick={() => setAccountOpen(open => !open)} className="sidebar-account-button">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-menta-clara/15 text-corpo font-semibold text-menta-clara">{initials}</span>
-              <span className="sidebar-label min-w-0 flex-1 text-left"><span className="block truncate text-legenda font-medium text-white" title={userName}>{userName}</span><span className="block truncate text-caption text-sidebar-muted">{PERFIL_LABEL[perfil]}</span></span>
-              <ChevronsUpDown className="sidebar-label size-4 shrink-0 text-sidebar-muted" aria-hidden />
-            </button>
-          </SidebarTooltip>
-        </div>
+        <AccountMenu
+          key={`${activeHref}:${mobileOpen}:${collapsed}`}
+          activeHref={activeHref}
+          perfil={perfil}
+          userName={userName}
+          placement="sidebar"
+          collapsed={collapsed}
+          perfilHref={perfilHref}
+          onNavigate={navigate}
+          onOpenAvaliacao={onOpenAvaliacao}
+          onLogout={onLogout}
+        />
       </aside>
     </>
   );

@@ -47,12 +47,12 @@ export default function PerfilPage() {
         </p>
       </div>
 
-      <div className="flex w-full max-w-[520px] flex-col items-start gap-6 rounded-lg border border-neutro-border bg-surface p-8">
+      <div className="flex w-full max-w-[520px] flex-col items-start gap-6 rounded-lg border border-neutro-border bg-surface p-5 sm:p-8">
         <div className="flex w-full items-center gap-4">
           <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-menta-clara text-xl font-medium text-navy">
             {iniciais}
           </div>
-          <div className="flex flex-col items-start gap-1.5">
+          <div className="flex min-w-0 flex-col items-start gap-1.5">
             <p className="text-subtitulo leading-subtitulo font-medium text-heading">{usuario.nome}</p>
             <span className="w-fit rounded bg-menta-suave px-2 py-0.5 text-caption leading-caption text-menta-ink">
               {PERFIL_LABEL[usuario.role]}

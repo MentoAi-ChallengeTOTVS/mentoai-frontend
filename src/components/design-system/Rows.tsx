@@ -87,8 +87,7 @@ export function RowReuniao({
 
   const content = (
     <>
-      {/* Linha de tabela — telas lg+, layout original do Figma. */}
-      <div className="hidden w-full items-center gap-4 px-6 py-4 lg:flex">
+      <div className="hidden w-full items-center gap-4 px-6 py-4 xl:flex">
         <p className="flex-1 truncate text-subtitulo font-medium text-heading">
           {reuniao.cliente.nome}
         </p>
@@ -104,8 +103,7 @@ export function RowReuniao({
         <div className="flex w-50 shrink-0 items-center gap-1.5">{sinaisContent}</div>
       </div>
 
-      {/* Card empilhado — abaixo de lg (responsivo, 25/08/2026). */}
-      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 lg:hidden">
+      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 xl:hidden">
         <div className="flex w-full items-start justify-between gap-3">
           <p className="min-w-0 flex-1 truncate text-subtitulo font-medium text-heading">
             {reuniao.cliente.nome}
@@ -159,9 +157,8 @@ export function RowUsuario({
       data-node-id="67:560"
       data-name="Row/Usuario"
     >
-      {/* Linha de tabela — telas lg+, layout original do Figma. */}
-      <div className="hidden w-full items-center gap-4 px-6 py-4 lg:flex">
-        <p className="flex-1 text-corpo text-heading">{usuario.nome}</p>
+      <div className="hidden w-full items-center gap-4 px-6 py-4 xl:flex">
+        <p className="min-w-0 flex-1 text-corpo text-heading">{usuario.nome}</p>
         <p className="w-60 shrink-0 text-corpo text-neutro-muted">{usuario.email}</p>
         <p className="w-45 shrink-0 text-corpo text-neutro-dark">
           {PERFIL_LABEL[usuario.perfil]}
@@ -181,8 +178,7 @@ export function RowUsuario({
         </div>
       </div>
 
-      {/* Card empilhado — abaixo de lg (responsivo, 25/08/2026). */}
-      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 lg:hidden">
+      <div className="flex w-full flex-col items-start gap-2.5 px-4 py-4 xl:hidden">
         <div className="flex w-full items-start justify-between gap-3">
           <p className="min-w-0 flex-1 truncate text-corpo font-medium text-heading">{usuario.nome}</p>
           <button
@@ -231,15 +227,13 @@ export function RowAlerta({
   return (
     <div
       className={clsx(
-        // Responsivo: abaixo de sm a linha empilha (cliente/motivo em cima,
-        // prioridade + status embaixo), mesmo racional das outras rows.
-        "flex w-full flex-col items-start gap-2 border-b border-neutro-border bg-surface px-4 py-3.5 last:border-b-0 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-4",
+        "flex w-full flex-col items-start gap-2 border-b border-neutro-border bg-surface px-4 py-3.5 last:border-b-0 xl:flex-row xl:items-center xl:gap-4 xl:px-6 xl:py-4",
         className
       )}
       data-node-id="91:1151"
       data-name="Row/Alerta"
     >
-      <div className="flex w-full min-w-0 items-center gap-3 sm:w-55 sm:shrink-0">
+      <div className="flex w-full min-w-0 items-center gap-3 xl:w-55 xl:shrink-0">
         {/* O ponto de "não lido" ocupa lugar fixo: numa linha já lida ele fica
             invisível em vez de sumir, senão o nome do cliente escorrega pra
             esquerda e as linhas param de alinhar (é assim no Figma). */}
@@ -251,14 +245,14 @@ export function RowAlerta({
       </div>
       {/* Linha já lida fica com o motivo em cinza — é o que separa lida de não
           lida visualmente na tela de Alertas, junto com o ponto acima. */}
-      <p className={clsx("flex-1 text-corpo", lido ? "text-neutro-muted" : "text-neutro-dark")}>
+      <p className={clsx("min-w-0 flex-1 text-corpo wrap-anywhere", lido ? "text-neutro-muted" : "text-neutro-dark")}>
         {motivo}
       </p>
-      <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
-        <div className="flex shrink-0 items-start sm:w-30 sm:justify-center">
+      <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 xl:w-auto xl:shrink-0 xl:flex-nowrap">
+        <div className="flex shrink-0 items-start xl:w-30 xl:justify-center">
           <BadgePrioridade nivel={prioridade} />
         </div>
-        <div className="flex shrink-0 items-start justify-end sm:w-30">
+        <div className="flex shrink-0 items-start xl:w-30 xl:justify-end">
           <p
             className={clsx(
               "whitespace-nowrap text-caption",
@@ -268,7 +262,7 @@ export function RowAlerta({
             {lido ? "Lido" : "Não lido"}
           </p>
         </div>
-        {acoes && <div className="flex shrink-0 items-center gap-2">{acoes}</div>}
+        <div className="flex basis-full flex-wrap items-center gap-2 sm:basis-auto xl:w-48 xl:justify-end">{acoes}</div>
       </div>
     </div>
   );

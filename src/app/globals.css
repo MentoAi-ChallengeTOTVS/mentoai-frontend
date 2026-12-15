@@ -303,14 +303,12 @@ body {
   background: rgb(255 255 255 / 0.09);
 }
 
-.sidebar-account-menu {
+.account-menu {
   position: absolute;
-  right: 12px;
-  bottom: calc(100% + 8px);
-  left: 12px;
   z-index: 1;
   max-height: calc(100dvh - 110px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 8px;
@@ -320,7 +318,19 @@ body {
   animation: page-enter 180ms ease backwards;
 }
 
-.sidebar-account-action {
+.sidebar-account-menu {
+  right: 12px;
+  bottom: calc(100% + 8px);
+  left: 12px;
+}
+
+.header-account-menu {
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(232px, calc(100vw - 32px));
+}
+
+.account-menu-action {
   display: flex;
   width: 100%;
   min-height: 44px;
@@ -332,7 +342,7 @@ body {
   text-align: left;
 }
 
-.sidebar-account-action:hover {
+.account-menu-action:hover, .account-menu-action:focus-visible {
   background: var(--surface-muted);
 }
 

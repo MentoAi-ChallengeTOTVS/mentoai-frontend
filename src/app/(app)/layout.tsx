@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
+import { AccountMenu } from "@/components/design-system/AccountMenu";
 import { AppBreadcrumbs } from "@/components/design-system/AppBreadcrumbs";
 import { ThemeToggle } from "@/components/design-system/ThemeToggle";
 import { Sidebar } from "@/components/design-system/Sidebar";
@@ -42,7 +43,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
   const [avaliacaoAberta, setAvaliacaoAberta] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => setMenuAberto(false), []);
 
   useEffect(() => {
@@ -70,6 +70,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     router.replace("/login");
   }
 
+  function openAvaliacao() {
+    setMenuAberto(false);
+    setAvaliacaoAberta(true);
+  }
+
   return (
     <div className="flex min-h-dvh w-full items-stretch bg-neutro-background lg:h-dvh lg:overflow-hidden">
       <Sidebar
@@ -83,18 +88,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           setMenuAberto(false);
           setBuscaAberta(true);
         }}
-        onOpenAvaliacao={() => {
-          setMenuAberto(false);
-          setAvaliacaoAberta(true);
-        }}
+        onOpenAvaliacao={openAvaliacao}
         mobileOpen={menuAberto}
         onMobileClose={closeMenu}
       />
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col items-stretch lg:min-h-0">
         <a href="#conteudo-principal" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-surface focus:p-4 focus:text-heading">Pular para o conteúdo</a>
-        <header className="flex shrink-0 items-center gap-3 border-b border-neutro-border bg-surface px-4 py-3 sm:px-6 lg:px-8">
+        <header className="flex shrink-0 items-center gap-2 border-b border-neutro-border bg-surface px-4 py-3 sm:gap-3 sm:px-6 lg:px-8">
           <button
-            ref={menuButtonRef}
             type="button"
             onClick={() => setMenuAberto(true)}
             aria-label="Abrir menu"
@@ -102,12 +103,21 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             aria-controls="menu-principal"
             className="flex size-11 shrink-0 items-center justify-center rounded-md text-neutro-dark hover:bg-neutro-background lg:hidden"
           >
-            <Menu className="size-5" />
+            <Menu className="size-5" aria-hidden />
           </button>
           <AppBreadcrumbs pathname={pathname} />
           <ThemeToggle />
+          <AccountMenu
+            key={pathname}
+            activeHref={pathname}
+            perfil={usuario.role}
+            userName={usuario.nome}
+            placement="header"
+            onOpenAvaliacao={openAvaliacao}
+            onLogout={handleLogout}
+          />
         </header>
-        <main key={pathname} id="conteudo-principal" tabIndex={-1} className="page-enter flex min-h-0 min-w-0 flex-1 flex-col items-start gap-6 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">{children}</main>
+        <main key={pathname} id="conteudo-principal" tabIndex={-1} className="page-enter flex min-h-0 min-w-0 flex-1 flex-col items-start gap-6 p-4 wrap-anywhere sm:p-6 lg:overflow-y-auto lg:p-8">{children}</main>
       </div>
       {buscaAberta && <BuscaGlobalOverlay onClose={() => setBuscaAberta(false)} />}
       {avaliacaoAberta && <AvaliacaoOverlay onClose={() => setAvaliacaoAberta(false)} />}
