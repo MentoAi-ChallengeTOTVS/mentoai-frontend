@@ -39,7 +39,7 @@ function PanelHeader({ titulo, onClose, disabled = false }: { titulo: string; on
         onClick={onClose}
         aria-label="Fechar"
         disabled={disabled}
-        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-neutro-background"
+        className="action-button header-control inline-flex size-11"
       >
         <X className="size-3.5 text-neutro-dark" />
       </button>
@@ -207,7 +207,7 @@ export function PanelCadastroCliente({
   return (
     <div
       className={clsx(
-        "flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-surface p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]",
+        "panel-surface flex h-full w-full flex-col items-start gap-6 overflow-y-auto overscroll-contain p-6",
         className
       )}
       data-node-id="15:233"
@@ -484,7 +484,7 @@ export function PanelEditarUsuario({
   }
 
   return (
-    <div className={clsx("flex h-full w-full flex-col items-start gap-6 overflow-y-auto border-l border-neutro-border bg-surface p-6 shadow-[-4px_0px_8px_rgba(0,0,0,0.1)]", className)}
+    <div className={clsx("panel-surface flex h-full w-full flex-col items-start gap-6 overflow-y-auto overscroll-contain p-6", className)}
       role="dialog" aria-modal="true" aria-label={criando ? "Novo usuário" : "Editar usuário"} data-node-id="91:1167" data-name="Panel/Editar-Usuario">
       <PanelHeader titulo={criando ? "Novo usuário" : "Editar usuário"} onClose={onClose} disabled={salvando} />
       {aviso && <p role="status" className="text-caption text-menta-ink">{aviso}</p>}
@@ -522,6 +522,7 @@ export function PanelEditarUsuario({
 export function PanelBuscaGlobal({
   query,
   onQueryChange,
+  onClose,
   onClear,
   clientes,
   reunioes,
@@ -536,6 +537,7 @@ export function PanelBuscaGlobal({
 }: {
   query: string;
   onQueryChange?: (value: string) => void;
+  onClose?: () => void;
   onClear?: () => void;
   /** Resultados a exibir — quem chama pode mandar uma fatia dos resultados. */
   clientes: Cliente[];
@@ -562,29 +564,31 @@ export function PanelBuscaGlobal({
   return (
     <div
       className={clsx(
-        "flex w-full flex-col items-start overflow-hidden rounded-xl border border-neutro-border bg-neutro-background shadow-[0px_12px_24px_rgba(0,0,0,0.1)]",
+        "panel-surface flex w-full flex-col items-start overflow-hidden rounded-xl",
         className
       )}
       data-node-id="127:1340"
       data-name="Panel/Busca-Global"
     >
       <div className="flex w-full shrink-0 flex-col items-start gap-2 bg-navy p-4">
-        <p className="pb-1 text-[11px] font-semibold uppercase leading-4 text-menta-clara">
-          MentoAI Busca
-        </p>
-        <div className="flex w-full items-center gap-3 rounded-md border border-white/20 bg-white/10 px-4 py-2.5">
+        <div className="flex w-full items-center justify-between gap-2">
+          <p className="text-corpo font-semibold text-white">Busca global</p>
+          {onClose && <button type="button" onClick={onClose} aria-label="Fechar busca" className="action-button flex size-11 shrink-0 items-center justify-center rounded-md border border-white/25 text-white hover:bg-white/10"><X className="size-4" aria-hidden /></button>}
+        </div>
+        <div className="flex w-full items-center gap-3 rounded-md border border-white/25 bg-white/10 px-3 focus-within:ring-2 focus-within:ring-menta-clara">
           <Search className="size-4 shrink-0 text-white/70" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => onQueryChange?.(e.target.value)}
+            aria-label="Buscar clientes ou reuniões"
             placeholder="Buscar clientes, reuniões..."
-            className="min-w-0 flex-1 bg-transparent text-corpo text-white placeholder:text-white/50 focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 bg-transparent text-corpo text-white placeholder:text-white/75 focus:outline-none"
           />
           {query && (
-            <button type="button" onClick={onClear} aria-label="Limpar busca">
-              <XCircle className="size-3 text-white/70" />
+            <button type="button" onClick={onClear} aria-label="Limpar busca" className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-white/10">
+              <XCircle className="size-4 text-white/85" aria-hidden />
             </button>
           )}
         </div>

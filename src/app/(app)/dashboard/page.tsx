@@ -6,7 +6,7 @@ import {
 import { buscarDashboard } from "@/services/dashboard.service";
 import { SaudacaoDashboard } from "./SaudacaoDashboard";
 import Link from "next/link";
-import { ArrowUpRight, CalendarPlus, Sparkles, Users } from "lucide-react";
+import { Activity, CalendarCheck, CalendarPlus, Sparkles, TrendingUp, Users } from "lucide-react";
 
 /**
  * Tela Dashboard Executivo (Figma: frame "dashboard-executivo-mentoai",
@@ -14,7 +14,7 @@ import { ArrowUpRight, CalendarPlus, Sparkles, Users } from "lucide-react";
  *
  * Server Component puro: a tela não tem interatividade própria (sem filtro,
  * paginação ou formulário), então não força um Client Component vazio — só a
- * saudação do canto superior direito é client, porque depende da sessão e do
+ * saudação é client, porque depende da sessão e do
  * relógio do usuário (ver `SaudacaoDashboard.tsx`).
  *
  * Os 4 KPIs, os textos e a divisão em duas colunas seguem o frame. Os
@@ -29,37 +29,64 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <div className="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-col items-start gap-1">
-          <h1 className="text-titulo leading-titulo font-medium text-heading">Dashboard Executivo</h1>
-          <p className="text-legenda leading-legenda text-sidebar-muted-2">
-            Visão consolidada do cenário comercial
-          </p>
+      <section aria-labelledby="dashboard-title" className="dashboard-hero relative isolate grid w-full shrink-0 gap-5 overflow-hidden rounded-xl p-5 sm:grid-cols-[minmax(0,1fr)_minmax(144px,30%)] sm:p-7 xl:p-9">
+        <div className="relative z-10 flex min-w-0 flex-col items-start gap-4">
+          <div className="flex min-w-0 flex-col gap-2">
+            <h1 id="dashboard-title" className="text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">Dashboard Executivo</h1>
+            <SaudacaoDashboard />
+          </div>
+          <nav aria-label="Ações rápidas" className="flex w-full flex-wrap gap-2.5">
+            <Link href="/reunioes/nova" className="action-button dashboard-action dashboard-action-primary">
+              <CalendarPlus className="size-4 shrink-0" aria-hidden />
+              Nova reunião
+            </Link>
+            <Link href="/copiloto" className="action-button dashboard-action dashboard-action-secondary">
+              <Sparkles className="size-4 shrink-0" aria-hidden />
+              Abrir Copiloto
+            </Link>
+            <Link href="/clientes" className="action-button dashboard-action dashboard-action-secondary">
+              <Users className="size-4 shrink-0" aria-hidden />
+              Ver clientes
+            </Link>
+          </nav>
         </div>
-        <SaudacaoDashboard />
-      </div>
+
+        <div className="dashboard-hero-art hidden sm:grid" aria-hidden="true">
+          <div className="dashboard-hero-stack">
+            <span className="dashboard-hero-tile dashboard-hero-tile-base" />
+            <span className="dashboard-hero-tile dashboard-hero-tile-middle" />
+            <span className="dashboard-hero-tile dashboard-hero-tile-top">
+              <Activity className="size-[46%]" strokeWidth={1.6} />
+            </span>
+          </div>
+        </div>
+      </section>
 
       <div className="dashboard-kpis grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <CardKPI
           titulo="Total de Clientes"
           valor={kpis.totalClientes}
+          icone={<Users className="size-5" />}
           tendencia={{ direcao: "up", texto: `+${kpis.novosClientesNoMes} este mês` }}
         />
         <CardKPI
           titulo="Reuniões Analisadas"
           valor={kpis.reunioesAnalisadasNoMes}
+          icone={<CalendarCheck className="size-5" />}
           legenda="no mês atual"
         />
         <CardKPI
           titulo="Sinais de Risco"
           valor={kpis.clientesEmRisco}
           indicador="risco"
+          icone={<Activity className="size-5" />}
           legenda="clientes com risco de churn"
         />
         <CardKPI
           titulo="Oportunidades"
           valor={kpis.oportunidades}
           indicador="oportunidade"
+          icone={<TrendingUp className="size-5" />}
           legenda="identificadas pela IA"
         />
       </div>
@@ -75,22 +102,6 @@ export default async function DashboardPage() {
           className="dashboard-card xl:col-span-5"
         />
       </div>
-      <section aria-labelledby="acoes-rapidas" className="flex w-full flex-col gap-3">
-        <h2 id="acoes-rapidas" className="text-subtitulo font-medium text-heading">O que você quer fazer agora?</h2>
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            { href: "/clientes", label: "Explorar clientes", description: "Acompanhe sua carteira comercial", icon: Users },
-            { href: "/reunioes/nova", label: "Analisar uma reunião", description: "Envie uma nova transcrição", icon: CalendarPlus },
-            { href: "/copiloto", label: "Conversar com o Copiloto", description: "Transforme informações em próximos passos", icon: Sparkles },
-          ].map(({ href, label, description, icon: Icon }) => (
-            <Link key={href} href={href} className="quick-link flex items-center gap-3 rounded-lg border border-neutro-border bg-surface p-5 hover:border-menta-clara">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-menta-suave text-menta-ink"><Icon className="size-5" aria-hidden="true" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-corpo font-medium text-heading">{label}</span><span className="mt-1 block text-legenda text-neutro-muted">{description}</span></span>
-              <ArrowUpRight className="size-4 shrink-0 text-menta-ink" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

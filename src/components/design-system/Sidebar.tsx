@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import clsx from "clsx";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 import {
   Search, LayoutDashboard, Users, Calendar, Bell, Sparkles,
   X, Plus, ChevronLeft, ChevronRight,
@@ -31,12 +31,13 @@ export interface SidebarProps {
   activeHref: string;
   perfil: PerfilUsuario;
   userName: string;
-  onOpenSearch?: () => void;
+  onOpenSearch?: (trigger: HTMLButtonElement) => void;
   onOpenAvaliacao?: () => void;
   onLogout?: () => void;
   perfilHref?: string;
   mobileOpen?: boolean;
   onMobileClose?: () => void;
+  mobileTriggerRef?: RefObject<HTMLButtonElement | null>;
   className?: string;
 }
 
@@ -65,7 +66,7 @@ function NavLink({ item, active, collapsed, onNavigate }: {
 
 export function Sidebar({
   activeHref, perfil, userName, onOpenSearch, onOpenAvaliacao, onLogout,
-  perfilHref = "/perfil", mobileOpen = false, onMobileClose, className,
+  perfilHref = "/perfil", mobileOpen = false, onMobileClose, mobileTriggerRef, className,
 }: SidebarProps) {
   const { collapsed, toggleCollapsed } = useSidebarPreference();
   const mac = useSyncExternalStore(subscribePlatform, isMac, serverPlatform);
@@ -78,7 +79,7 @@ export function Sidebar({
 
   useEffect(() => {
     if (!mobileOpen || !window.matchMedia("(max-width: 1023px)").matches) return;
-    const previousFocus = document.activeElement;
+    const previousFocus = mobileTriggerRef?.current ?? document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     panelRef.current?.querySelector<HTMLButtonElement>('button[aria-label="Fechar menu"]')?.focus();
@@ -107,13 +108,15 @@ export function Sidebar({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKey);
       media.removeEventListener("change", onDesktop);
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected && previousFocus.getClientRects().length > 0) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
-  }, [mobileOpen, onMobileClose]);
+  }, [mobileOpen, mobileTriggerRef, onMobileClose]);
 
   return (
     <>
-      {mobileOpen && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={navigate} aria-hidden="true" />}
+      <div className="sidebar-backdrop fixed inset-0 z-40 lg:hidden" data-open={mobileOpen} onClick={navigate} aria-hidden="true" />
       <aside ref={panelRef} id="menu-principal" aria-label="Menu principal" data-collapsed={collapsed} data-mobile-open={mobileOpen}
         className={clsx("sidebar-panel sidebar", mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full", "lg:visible lg:translate-x-0", className)}
         data-node-id={isDiretor ? "105:939" : "15:229"} data-name={isDiretor ? "Sidebar/Admin" : "Sidebar/Main"}>
@@ -133,9 +136,9 @@ export function Sidebar({
           </button>
           <div className="mt-5 flex flex-col gap-2">
             <SidebarTooltip label={`Buscar (${mac ? "⌘" : "Ctrl"}+K)`} enabled={collapsed}>
-              <button type="button" onClick={onOpenSearch} disabled={!onOpenSearch} aria-label="Buscar clientes e reuniões" aria-keyshortcuts={mac ? "Meta+k" : "Control+k"} className="sidebar-item sidebar-search">
+              <button type="button" onClick={event => onOpenSearch?.(event.currentTarget)} disabled={!onOpenSearch} aria-label="Buscar clientes e reuniões" aria-keyshortcuts={mac ? "Meta+k" : "Control+k"} className="sidebar-item sidebar-search">
                 <Search className="size-5 shrink-0" aria-hidden />
-                <span className="sidebar-label min-w-0 flex-1 truncate text-left">Buscar...</span>
+                <span className="sidebar-label min-w-0 flex-1 truncate text-left">Buscar</span>
                 <kbd className="sidebar-label hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-sidebar-muted lg:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
               </button>
             </SidebarTooltip>

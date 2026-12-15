@@ -92,7 +92,7 @@ export function AccountMenu({
           setOpen(true);
         }
       }}
-      className={inHeader ? "flex size-11 items-center justify-center rounded-xl border border-neutro-border bg-surface text-heading hover:bg-neutro-background aria-expanded:bg-neutro-background" : "sidebar-account-button"}
+      className={inHeader ? "action-button header-control inline-flex size-11" : "sidebar-account-button"}
     >
       {inHeader ? <UserRound className="size-5" aria-hidden /> : (
         <>

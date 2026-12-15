@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ModalAvaliarServico } from "./Avaliacao";
 import { enviarFeedback } from "@/services/avaliacao.service";
 
-export function AvaliacaoOverlay({ onClose }: { onClose: () => void }) {
+export function AvaliacaoOverlay({ onClose, returnFocusTo }: { onClose: () => void; returnFocusTo?: HTMLElement | null }) {
   const [nota, setNota] = useState(0);
   const [comentario, setComentario] = useState("");
   const [emailCopy, setEmailCopy] = useState("");
@@ -45,5 +45,5 @@ export function AvaliacaoOverlay({ onClose }: { onClose: () => void }) {
     comentario={comentario} onComentarioChange={setComentario}
     emailCopy={emailCopy} onEmailCopyChange={setEmailCopy}
     onEnviar={() => void enviar()} onDispensar={fechar} onClose={fechar}
-    enviando={enviando} erro={erro} sucesso={sucesso} />;
+    enviando={enviando} erro={erro} sucesso={sucesso} returnFocusTo={returnFocusTo} />;
 }

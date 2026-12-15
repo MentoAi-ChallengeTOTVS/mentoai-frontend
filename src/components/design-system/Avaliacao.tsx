@@ -62,6 +62,7 @@ export function ModalAvaliarServico({
   enviando = false,
   erro = null,
   sucesso = false,
+  returnFocusTo,
   className,
 }: {
   aberto: boolean;
@@ -83,31 +84,32 @@ export function ModalAvaliarServico({
   /** Mensagem de erro do envio, exibida acima das ações. */
   erro?: string | null;
   sucesso?: boolean;
+  returnFocusTo?: HTMLElement | null;
   className?: string;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!aberto) return;
-    const previousFocus = document.activeElement;
+    const previousFocus = returnFocusTo ?? document.activeElement;
     dialogRef.current?.focus();
     return () => {
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
-  }, [aberto]);
+  }, [aberto, returnFocusTo]);
 
   if (!aberto) return null;
 
   return (
     <div
-      className={clsx("fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4", className)}
+      className={clsx("overlay-backdrop fixed inset-0 z-50 flex items-center justify-center p-4", className)}
       data-node-id="132:1489"
       data-name="Modal/Avaliar-Servico"
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative flex max-h-full w-full max-w-[480px] flex-col items-start gap-6 overflow-y-auto overscroll-contain rounded-xl bg-surface p-5 shadow-[0px_8px_12px_rgba(0,0,0,0.1)] outline-none sm:p-8 [&>*]:shrink-0"
+        className="overlay-panel panel-surface relative flex max-h-full w-full max-w-[480px] flex-col items-start gap-6 overflow-y-auto overscroll-contain rounded-xl p-5 outline-none sm:p-8 [&>*]:shrink-0"
         role="dialog"
         aria-modal="true"
         aria-label="Avalie sua experiência com o MentoAI"
@@ -129,7 +131,7 @@ export function ModalAvaliarServico({
           onClick={onClose}
           disabled={enviando}
           aria-label="Fechar"
-          className="absolute right-6 top-6 flex size-8 items-center justify-center rounded-full"
+          className="action-button header-control absolute right-4 top-4 inline-flex size-11 sm:right-6 sm:top-6"
         >
           <XCircle className="size-4 text-neutro-muted" />
         </button>

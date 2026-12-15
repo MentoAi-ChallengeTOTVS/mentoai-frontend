@@ -38,6 +38,7 @@ export function ItemConversa({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={onClick ? ativo : undefined}
       className={clsx(
         "flex w-full flex-col items-start gap-1 rounded-lg border px-4 py-3 text-left transition-colors",
         ativo
