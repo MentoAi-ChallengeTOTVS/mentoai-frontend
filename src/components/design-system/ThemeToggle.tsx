@@ -13,7 +13,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={clsx("theme-toggle inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-neutro-border bg-surface text-heading shadow-sm", className)}
+      className={clsx("action-button header-control theme-toggle inline-flex size-11", className)}
     >
       <Sun className="theme-sun size-5" aria-hidden="true" />
       <Moon className="theme-moon size-5" aria-hidden="true" />

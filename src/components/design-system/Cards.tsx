@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { ArrowDown, ArrowUp, CloudUpload, Eye, EyeOff } from "lucide-react";
 import {
@@ -218,6 +218,7 @@ const INDICADOR_KPI_COR: Record<IndicadorKPI, string> = {
 export function CardKPI({
   titulo,
   valor,
+  icone,
   indicador,
   tendencia,
   legenda,
@@ -225,6 +226,7 @@ export function CardKPI({
 }: {
   titulo: string;
   valor: string | number;
+  icone?: ReactNode;
   indicador?: IndicadorKPI;
   /** Rodapé com seta e cor de variação (ex.: "+12 este mês"). */
   tendencia?: { direcao: "up" | "down"; texto: string };
@@ -239,22 +241,22 @@ export function CardKPI({
   return (
     <div
       className={clsx(
-        "dashboard-card flex w-full flex-col items-start gap-3 rounded-lg border border-neutro-border bg-surface p-5",
+        "dashboard-card flex w-full min-w-0 flex-col items-start gap-3 rounded-lg border border-neutro-border bg-surface p-4 sm:p-5",
         className
       )}
       data-node-id="82:703"
       data-name="Card/KPI"
     >
-      <div className="flex w-full items-center gap-2">
-        {indicador && (
-          <span
-            className={clsx("size-2 shrink-0 rounded-full", INDICADOR_KPI_COR[indicador])}
-            aria-hidden="true"
-          />
-        )}
-        <p className="text-legenda text-neutro-muted">{titulo}</p>
+      <div className="flex w-full items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          {indicador && (
+            <span className={clsx("size-2 shrink-0 rounded-full", INDICADOR_KPI_COR[indicador])} aria-hidden="true" />
+          )}
+          <p className="text-corpo font-medium text-heading">{titulo}</p>
+        </div>
+        {icone && <span className="dashboard-kpi-icon" aria-hidden="true">{icone}</span>}
       </div>
-      <p className="text-[36px] leading-[42px] font-bold text-neutro-dark">{valor}</p>
+      <p className="text-[2.5rem] leading-none font-semibold tracking-tight text-heading tabular-nums">{valor}</p>
       {tendencia ? (
         <div
           className={clsx(
@@ -267,7 +269,7 @@ export function CardKPI({
           ) : (
             <ArrowDown className="size-2.5" />
           )}
-          <span className="whitespace-nowrap">{tendencia.texto}</span>
+          <span>{tendencia.texto}</span>
         </div>
       ) : (
         legenda && <p className="text-caption leading-caption text-neutro-muted">{legenda}</p>

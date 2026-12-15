@@ -114,7 +114,7 @@ export function UsuariosPageClient() {
         {erroLista} <button type="button" disabled={carregando || salvando} onClick={() => void carregar(paginaSolicitada.current)} className="underline">Tentar novamente</button>
       </div>}
       <div aria-busy={carregando} className="flex w-full flex-col overflow-hidden rounded-lg border border-neutro-border bg-surface">
-        <div className="hidden w-full gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda text-sidebar-muted-2 lg:flex">
+        <div className="hidden w-full gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda text-sidebar-muted-2 xl:flex">
           <p className="flex-1">Nome</p><p className="w-60 shrink-0">E-mail</p><p className="w-45 shrink-0">Perfil de Acesso</p><p className="w-30 shrink-0">Status</p><p className="w-20 shrink-0 text-center">Ações</p>
         </div>
         {carregando && <p role="status" className="p-6 text-corpo text-neutro-muted">Carregando usuários...</p>}

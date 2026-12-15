@@ -94,7 +94,7 @@ export function NovaReuniaoForm({ clientes }: { clientes: Cliente[] }) {
         <h1 className="text-titulo leading-titulo font-medium text-heading">Nova Reunião</h1>
         <p className="text-caption text-neutro-muted">Envie a transcrição de uma reunião para análise pela IA</p>
       </div>
-      <div className="flex w-full flex-col items-start gap-6 lg:flex-row">
+      <div className="flex w-full flex-col items-start gap-6 xl:flex-row">
         <form onSubmit={handleSubmit} className="flex w-full min-w-0 flex-1 flex-col gap-6 rounded-lg border border-neutro-border bg-surface p-6">
           <CardUploadTranscricao key={versaoArquivo} onFilesSelected={selecionar} accept=".txt" multiple={false} disabled={bloqueado}
             acceptDescription="Um arquivo .txt em UTF-8, não vazio, até 1 MiB." className="w-full" />
@@ -121,7 +121,7 @@ export function NovaReuniaoForm({ clientes }: { clientes: Cliente[] }) {
             <ButtonPrimary type="submit" icon={<Sparkles className="size-4" />} disabled={bloqueado || clientes.length === 0}>{enviando ? "Enviando..." : "Enviar para análise"}</ButtonPrimary>
           </div>
         </form>
-        <div className="w-full lg:w-[380px] lg:shrink-0">
+        <div className="w-full xl:w-[380px] xl:shrink-0">
           {resultado && arquivo ? <PanelStatusEnvio status={resultado.status} nomeArquivo={arquivo.name} tamanhoArquivo={formatarTamanho(arquivo.size)} enviadoEm={enviadoEm} />
             : <div className="rounded-lg border border-dashed border-neutro-border bg-surface p-8 text-center text-corpo text-neutro-muted">O status aparece aqui após a confirmação do envio.</div>}
         </div>

@@ -148,7 +148,7 @@ export function ReunioesPageClient({
         data-node-id="49:482"
         data-name="table-card"
       >
-        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 lg:flex">
+        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 xl:flex">
           <p className="flex-1">CLIENTE</p>
           <p className="w-40 shrink-0">DATA</p>
           <p className="w-30 shrink-0">DURAÇÃO</p>

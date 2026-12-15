@@ -187,12 +187,12 @@ export function AlertasPageClient({ alertasIniciais }: { alertasIniciais: Alerta
         data-node-id="84:723"
         data-name="table-card"
       >
-        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 sm:flex">
+        <div className="hidden w-full items-start gap-4 border-b border-neutro-border bg-surface-muted px-6 py-3.5 text-legenda leading-legenda text-sidebar-muted-2 xl:flex">
           <p className="w-55 shrink-0">DATA</p>
           <p className="flex-1">MOTIVO DO ALERTA (ANÁLISE COMERCIAL IA)</p>
           <p className="w-30 shrink-0 text-center">PRIORIDADE</p>
           <p className="w-30 shrink-0 text-right">STATUS</p>
-          <p className="w-40 shrink-0 text-right">AÇÕES</p>
+          <p className="w-48 shrink-0 text-right">AÇÕES</p>
         </div>
 
         {itensDaPagina.length === 0 ? (

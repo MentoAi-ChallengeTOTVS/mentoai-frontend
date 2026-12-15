@@ -44,14 +44,14 @@ export default function PerfilClientePage() {
         </div>
       </div>
       {analisesIncompletas && <p role="status" className="text-corpo text-sinal-alerta-ink">Não foi possível carregar algumas análises. O histórico pode estar incompleto.</p>}
-      <div className="flex w-full flex-col items-start gap-6 lg:min-h-0 lg:flex-1 lg:flex-row">
-        <div className="flex w-full min-w-0 flex-1 flex-col items-start gap-5 lg:h-full lg:min-h-0 lg:overflow-hidden">
+      <div className="flex w-full flex-col items-start gap-6 xl:min-h-0 xl:flex-1 xl:flex-row">
+        <div className="flex w-full min-w-0 flex-1 flex-col items-start gap-5 xl:h-full xl:min-h-0 xl:overflow-hidden">
           <h2 className="text-subtitulo font-medium text-neutro-dark">Linha do Tempo de Reuniões</h2>
           {timeline.length === 0 ? (
             <div className="w-full rounded-lg border border-dashed border-neutro-border bg-surface p-6 text-corpo text-neutro-muted">Esse cliente ainda não tem nenhuma reunião registrada.</div>
           ) : (
             <div
-              className="flex w-full flex-col items-start lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-2"
+              className="flex w-full flex-col items-start xl:min-h-0 xl:flex-1 xl:overflow-y-auto xl:overscroll-contain xl:pr-2"
               aria-label="Histórico de reuniões do cliente"
             >
               {timeline.map((item, i) => (
@@ -63,7 +63,7 @@ export default function PerfilClientePage() {
           )}
           {timeline.length > 0 && <Link href="/reunioes" className="pl-8 text-corpo font-medium text-menta-ink">Ver todas as reuniões</Link>}
         </div>
-        <div className="flex w-full flex-col items-start gap-4 lg:w-[480px] lg:shrink-0">
+        <div className="flex w-full flex-col items-start gap-4 xl:w-[480px] xl:shrink-0">
           <div className="flex w-full flex-col items-start gap-4 rounded-lg border border-neutro-border bg-surface p-6">
             <div className="flex w-full items-center gap-2">
               <h2 className="text-subtitulo font-medium text-neutro-dark">Resumo Estratégico</h2>
